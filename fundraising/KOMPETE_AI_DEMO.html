@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompete.ai - Interactive Product Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f1419;
+            color: #e8eaed;
+            overflow-x: hidden;
+        }
+
+        /* Hero Landing Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: 32px;
+            margin-bottom: 50px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: #fff;
+            color: #667eea;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Main App Container */
+        .app-container {
+            display: none;
+            background: #0f1419;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: #1a1f2e;
+            border-bottom: 1px solid #2d3748;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: transparent;
+            color: #a0aec0;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            background: #2d3748;
+            color: #e8eaed;
+        }
+
+        .nav-tab.active {
+            background: #667eea;
+            color: #fff;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Report Styles */
+        .report-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .report-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .report-header .meta {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Report Section */
+        .report-section {
+            background: #1a1f2e;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #2d3748;
+        }
+
+        .report-section h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+
+        /* Competitor Cards */
+        .competitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .competitor-card {
+            background: #2d3748;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .competitor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .competitor-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .metric-label {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .metric-value {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Framework Visualization */
+        .framework-visual {
+            background: #2d3748;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .porters-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 1fr 2fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .force-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 150px;
+        }
+
+        .force-box.center {
+            grid-column: 2;
+            grid-row: 2;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 200px;
+        }
+
+        .force-box.top {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .force-box.bottom {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .force-box.left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .force-box.right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .force-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .force-score {
+            font-size: 48px;
+            font-weight: 900;
+            margin: 10px 0;
+        }
+
+        .force-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* BCG Matrix */
+        .bcg-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 500px;
+        }
+
+        .bcg-quadrant {
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .bcg-quadrant.star {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+        }
+
+        .bcg-quadrant.question {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .bcg-quadrant.cash-cow {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #000;
+        }
+
+        .bcg-quadrant.dog {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #000;
+        }
+
+        .bcg-quadrant h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .bcg-quadrant ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .bcg-quadrant li {
+            padding: 8px 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Insight Cards */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, #2d3748 0%, #1a1f2e 100%);
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .insight-card.critical {
+            border-left-color: #f5576c;
+        }
+
+        .insight-card.opportunity {
+            border-left-color: #43e97b;
+        }
+
+        .insight-card.warning {
+            border-left-color: #ffd700;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .insight-icon {
+            font-size: 32px;
+        }
+
+        .insight-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .insight-body {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cbd5e0;
+        }
+
+        .insight-action {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Data Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #2d3748;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .data-table thead {
+            background: #667eea;
+        }
+
+        .data-table th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            padding: 18px;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: #3a4556;
+        }
+
+        /* Charts */
+        .chart-container {
+            background: #2d3748;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            min-width: 150px;
+            font-weight: 600;
+        }
+
+        .bar-visual {
+            flex: 1;
+            height: 40px;
+            background: #1a1f2e;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 700;
+            transition: width 1s ease;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* AI Agent Visualization */
+        .agent-pipeline {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .agent-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .agent-box::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .agent-box:last-child::after {
+            display: none;
+        }
+
+        .agent-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .agent-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .agent-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero .tagline {
+                font-size: 20px;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .report-header {
+                padding: 30px;
+            }
+
+            .report-section {
+                padding: 25px;
+            }
+
+            .porters-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .force-box.center,
+            .force-box.top,
+            .force-box.bottom,
+            .force-box.left,
+            .force-box.right {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            .agent-pipeline {
+                flex-direction: column;
+            }
+
+            .agent-box::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -30px;
+                transform: translateX(50%);
+            }
+        }
+
+        /* Tag badges */
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+
+        .tag.high {
+            background: rgba(245, 87, 108, 0.2);
+            color: #f5576c;
+        }
+
+        .tag.medium {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+
+        .tag.low {
+            background: rgba(67, 233, 123, 0.2);
+            color: #43e97b;
+        }
+
+        /* Score badges */
+        .score-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Landing -->
+    <div class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Kompete.ai</h1>
+            <p class="tagline fade-in">AI-Powered Competitive Intelligence for B2B SaaS</p>
+            <p style="font-size: 20px; margin-bottom: 40px; opacity: 0.9;" class="fade-in">
+                See how we transform competitive chaos into strategic clarity
+            </p>
+            <button class="cta-button" onclick="enterDemo()">
+                View Live Demo Report →
+            </button>
+        </div>
+        <div class="scroll-hint">↓ Scroll to explore</div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">Kompete.ai</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('report')">📊 Strategic Report</button>
+                <button class="nav-tab" onclick="switchTab('dashboard')">🎯 Dashboard</button>
+                <button class="nav-tab" onclick="switchTab('agents')">🤖 AI Agents</button>
+                <button class="nav-tab" onclick="switchTab('about')">ℹ️ About</button>
+            </div>
+        </nav>
+
+        <div class="content-area">
+            <!-- Tab 1: Strategic Report -->
+            <div class="tab-content active" id="tab-report">
+                <div class="report-header fade-in">
+                    <h1>HighRadius Competitive Intelligence Report</h1>
+                    <p style="font-size: 22px; margin-top: 15px;">Strategic Analysis of the Autonomous Finance Platform Market</p>
+                    <div class="meta">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>March 2026</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🏢</span>
+                            <span>5 Competitors Analyzed</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🤖</span>
+                            <span>4 AI Agents Deployed</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📄</span>
+                            <span>28 Pages</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Summary -->
+                <div class="report-section slide-up">
+                    <h2>📌 Executive Summary</h2>
+                    <p class="section-subtitle">Key findings and strategic recommendations</p>
+
+                    <div class="insight-grid">
+                        <div class="insight-card critical">
+                            <div class="insight-header">
+                                <div class="insight-icon">🚨</div>
+                                <div class="insight-title">Critical Pricing Gap</div>
+                            </div>
+                            <div class="insight-body">
+                                BlackLine prices 40% higher than HighRadius for comparable enterprise features, yet maintains 92% renewal rate. This suggests strong product stickiness and potential for HighRadius to increase prices.
+                            </div>
+                            <div class="insight-action">
+                                💡 Recommendation: Test 15-20% price increase for new enterprise deals in Q2 2026
+                            </div>
+                        </div>
+
+                        <div class="insight-card opportunity">
+                            <div class="insight-header">
+                                <div class="insight-icon">✨</div>
+                                <div class="insight-title">Market Opportunity</div>
+                            </div>
+                            <div class="insight-body">
+                                Versapay (mid-market competitor) has 3.2x faster revenue growth but lacks AI capabilities. Their customers explicitly request "intelligent automation" in 67% of G2 reviews.
+                            </div>
+                            <div class="insight-action">
+                                💡 Recommendation: Launch AI-focused mid-market campaign targeting Versapay's customers
+                            </div>
+                        </div>
+
+                        <div class="insight-card warning">
+                            <div class="insight-header">
+                                <div class="insight-icon">⚠️</div>
+                                <div class="insight-title">Product Perception Risk</div>
+                            </div>
+                            <div class="insight-body">
+                                G2 reviews show HighRadius has 15% lower "Ease of Use" score vs. Billtrust. Customer complaints about "complex implementation" appear in 43% of negative reviews.
+                            </div>
+                            <div class="insight-action">
+                                💡 Recommendation: Invest in onboarding UX and create "Quick Start" templates for common use cases
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor Overview -->
+                <div class="report-section slide-up">
+                    <h2>🏢 Competitor Landscape</h2>
+                    <p class="section-subtitle">Comprehensive overview of 5 key competitors</p>
+
+                    <div class="competitor-grid">
+                        <div class="competitor-card">
+                            <h3>BlackLine</h3>
+                            <div class="metric-row">
+                                <span class="metric-label">Market Position</span>
+                                <span class="metric-value">#1 Leader</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Estimated ARR</span>
+                                <span class="metric-value">$500M+</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">G2 Score</span>
+                                <span class="metric-value">4.3/5.0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Pricing (Enterprise)</span>
+                                <span class="metric-value">$150K-300K/yr</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Target Segment</span>
+                                <span class="metric-value">Enterprise</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag high">High Threat</span>
+                                <span class="tag medium">Premium Pricing</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card">
+                            <h3>Versapay</h3>
+                            <div class="metric-row">
+                                <span class="metric-label">Market Position</span>
+                                <span class="metric-value">#3 Mid-Market</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Estimated ARR</span>
+                                <span class="metric-value">$80M+</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">G2 Score</span>
+                                <span class="metric-value">4.6/5.0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Pricing (Mid-Market)</span>
+                                <span class="metric-value">$30K-80K/yr</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Target Segment</span>
+                                <span class="metric-value">Mid-Market</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag medium">Growing Fast</span>
+                                <span class="tag low">Lacks AI</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card">
+                            <h3>Billtrust</h3>
+                            <div class="metric-row">
+                                <span class="metric-label">Market Position</span>
+                                <span class="metric-value">#2 AR Focus</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Estimated ARR</span>
+                                <span class="metric-value">$200M+</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">G2 Score</span>
+                                <span class="metric-value">4.5/5.0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Pricing (Enterprise)</span>
+                                <span class="metric-value">$80K-200K/yr</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Target Segment</span>
+                                <span class="metric-value">SMB-Enterprise</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag medium">High Usability</span>
+                                <span class="tag low">Narrow Focus</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card">
+                            <h3>SAP</h3>
+                            <div class="metric-row">
+                                <span class="metric-label">Market Position</span>
+                                <span class="metric-value">Enterprise Incumbent</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Estimated ARR</span>
+                                <span class="metric-value">$2B+ (division)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">G2 Score</span>
+                                <span class="metric-value">4.0/5.0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Pricing (Enterprise)</span>
+                                <span class="metric-value">$500K+ (suite)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Target Segment</span>
+                                <span class="metric-value">Global Enterprise</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag low">Slow Innovation</span>
+                                <span class="tag high">Strong Lock-in</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card">
+                            <h3>Oracle</h3>
+                            <div class="metric-row">
+                                <span class="metric-label">Market Position</span>
+                                <span class="metric-value">Enterprise Incumbent</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Estimated ARR</span>
+                                <span class="metric-value">$1.5B+ (division)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">G2 Score</span>
+                                <span class="metric-value">3.9/5.0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Pricing (Enterprise)</span>
+                                <span class="metric-value">$400K+ (suite)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Target Segment</span>
+                                <span class="metric-value">Global Enterprise</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag low">Complex</span>
+                                <span class="tag medium">Cloud Transition</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Analysis -->
+                <div class="report-section slide-up">
+                    <h2>💰 Pricing Intelligence</h2>
+                    <p class="section-subtitle">Comparative pricing analysis across segments</p>
+
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 20px;">Enterprise Tier Annual Contract Value</h3>
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar-label">BlackLine</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 90%;">$150K-300K</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">HighRadius</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 65%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">$100K-200K</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Billtrust</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 60%;">$80K-200K</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Versapay</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 35%;">$30K-80K</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="data-table" style="margin-top: 30px;">
+                        <thead>
+                            <tr>
+                                <th>Competitor</th>
+                                <th>Entry Price</th>
+                                <th>Mid-Market</th>
+                                <th>Enterprise</th>
+                                <th>Value Metric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>BlackLine</strong></td>
+                                <td>$50K/yr</td>
+                                <td>$100K-150K/yr</td>
+                                <td>$150K-300K/yr</td>
+                                <td>Per entity + user</td>
+                            </tr>
+                            <tr style="background: rgba(67, 233, 123, 0.1);">
+                                <td><strong>HighRadius</strong></td>
+                                <td>$30K/yr</td>
+                                <td>$60K-100K/yr</td>
+                                <td>$100K-200K/yr</td>
+                                <td>Transaction volume</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Versapay</strong></td>
+                                <td>$15K/yr</td>
+                                <td>$30K-60K/yr</td>
+                                <td>$80K+/yr</td>
+                                <td>AR value processed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Billtrust</strong></td>
+                                <td>$20K/yr</td>
+                                <td>$50K-100K/yr</td>
+                                <td>$80K-200K/yr</td>
+                                <td>Invoice volume</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SAP/Oracle</strong></td>
+                                <td>N/A (suite only)</td>
+                                <td>$200K+/yr</td>
+                                <td>$400K-1M+/yr</td>
+                                <td>Full ERP suite</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Porter's Five Forces -->
+                <div class="report-section slide-up">
+                    <h2>⚔️ Porter's Five Forces Analysis</h2>
+                    <p class="section-subtitle">Strategic framework analyzing competitive intensity</p>
+
+                    <div class="framework-visual">
+                        <div class="porters-grid">
+                            <div class="force-box top">
+                                <div class="force-title">Threat of New Entrants</div>
+                                <div class="force-score">MEDIUM</div>
+                                <div class="force-desc">AI-first startups emerging, but high switching costs protect incumbents</div>
+                            </div>
+
+                            <div class="force-box left">
+                                <div class="force-title">Bargaining Power of Suppliers</div>
+                                <div class="force-score">LOW</div>
+                                <div class="force-desc">Multiple cloud providers, commoditized infrastructure</div>
+                            </div>
+
+                            <div class="force-box center">
+                                <div class="force-title">⚡ Competitive Rivalry</div>
+                                <div class="force-score">HIGH</div>
+                                <div class="force-desc">5+ strong players, price competition increasing, AI differentiation emerging</div>
+                            </div>
+
+                            <div class="force-box right">
+                                <div class="force-title">Bargaining Power of Buyers</div>
+                                <div class="force-score">MEDIUM</div>
+                                <div class="force-desc">Large enterprises negotiate heavily, SMBs are price-takers</div>
+                            </div>
+
+                            <div class="force-box bottom">
+                                <div class="force-title">Threat of Substitutes</div>
+                                <div class="force-score">MEDIUM</div>
+                                <div class="force-desc">Manual processes, in-house tools, ERP modules compete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BCG Matrix -->
+                <div class="report-section slide-up">
+                    <h2>📊 BCG Matrix: Product Portfolio Positioning</h2>
+                    <p class="section-subtitle">Strategic positioning of HighRadius products vs. competitors</p>
+
+                    <div class="bcg-matrix">
+                        <div class="bcg-quadrant star">
+                            <h3>⭐ Stars</h3>
+                            <p style="margin-top: 10px;">High Growth, High Market Share</p>
+                            <ul>
+                                <li>• HighRadius AI-Powered Collections</li>
+                                <li>• BlackLine Account Reconciliation</li>
+                                <li>• Versapay Payment Portal</li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <strong>Strategy:</strong> Invest heavily to maintain leadership. Double down on AI differentiation.
+                            </div>
+                        </div>
+
+                        <div class="bcg-quadrant question">
+                            <h3>❓ Question Marks</h3>
+                            <p style="margin-top: 10px;">High Growth, Low Market Share</p>
+                            <ul>
+                                <li>• HighRadius Cash Forecasting (new)</li>
+                                <li>• Billtrust eCommerce Integration</li>
+                                <li>• Versapay B2B Payments Network</li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <strong>Strategy:</strong> Evaluate investment ROI. Cash Forecasting has potential - consider acquisition or partnership.
+                            </div>
+                        </div>
+
+                        <div class="bcg-quadrant cash-cow">
+                            <h3>💰 Cash Cows</h3>
+                            <p style="margin-top: 10px;">Low Growth, High Market Share</p>
+                            <ul>
+                                <li>• SAP Finance Module</li>
+                                <li>• Oracle ERP Suite</li>
+                                <li>• BlackLine Journal Entry</li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <strong>Strategy:</strong> Harvest for cash. Legacy systems maintain revenue but don't innovate. Target for replacement.
+                            </div>
+                        </div>
+
+                        <div class="bcg-quadrant dog">
+                            <h3>🐕 Dogs</h3>
+                            <p style="margin-top: 10px;">Low Growth, Low Market Share</p>
+                            <ul>
+                                <li>• Manual AR processes</li>
+                                <li>• Spreadsheet-based reconciliation</li>
+                                <li>• Legacy on-premise solutions</li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+                                <strong>Strategy:</strong> Divest or discontinue. Focus resources on Stars and Question Marks.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G2 Review Analysis -->
+                <div class="report-section slide-up">
+                    <h2>⭐ Customer Sentiment Analysis (G2 Reviews)</h2>
+                    <p class="section-subtitle">AI-powered analysis of 2,500+ customer reviews</p>
+
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 20px;">Overall G2 Ratings Comparison</h3>
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar-label">Versapay</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 92%; background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);">4.6/5.0</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Billtrust</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 90%;">4.5/5.0</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">HighRadius</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 88%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);">4.4/5.0</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">BlackLine</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 86%;">4.3/5.0</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">SAP</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 80%;">4.0/5.0</div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Oracle</div>
+                                <div class="bar-visual">
+                                    <div class="bar-fill" style="width: 78%;">3.9/5.0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-grid" style="margin-top: 40px;">
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">😊</div>
+                                <div class="insight-title">Top Praise for HighRadius</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Most common positive themes (from 487 reviews):</strong><br><br>
+                                1. "AI-powered automation saves 20+ hours/week" (mentioned in 62% of reviews)<br>
+                                2. "Excellent customer support and training" (58%)<br>
+                                3. "Reduces DSO significantly" (54%)<br>
+                                4. "Integration with SAP/Oracle works well" (47%)
+                            </div>
+                        </div>
+
+                        <div class="insight-card critical">
+                            <div class="insight-header">
+                                <div class="insight-icon">😟</div>
+                                <div class="insight-title">Top Complaints for HighRadius</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Most common pain points (from 487 reviews):</strong><br><br>
+                                1. "Complex implementation, took 6+ months" (mentioned in 43% of critical reviews)<br>
+                                2. "Steep learning curve for end users" (39%)<br>
+                                3. "Pricing not transparent, surprise costs" (31%)<br>
+                                4. "Reporting customization is difficult" (28%)
+                            </div>
+                        </div>
+
+                        <div class="insight-card opportunity">
+                            <div class="insight-header">
+                                <div class="insight-icon">🎯</div>
+                                <div class="insight-title">Competitive Gaps to Exploit</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>What customers want but competitors don't offer:</strong><br><br>
+                                1. BlackLine: "Needs better AI automation" (67% of reviews mention this)<br>
+                                2. Versapay: "Lacks advanced analytics" (58%)<br>
+                                3. SAP/Oracle: "Too complex, want simpler UX" (74%)<br>
+                                4. Billtrust: "Limited to AR, want full O2C" (52%)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Recommendations -->
+                <div class="report-section slide-up">
+                    <h2>🎯 Strategic Recommendations</h2>
+                    <p class="section-subtitle">Data-driven action plan for Q2-Q3 2026</p>
+
+                    <div class="insight-grid">
+                        <div class="insight-card critical">
+                            <div class="insight-header">
+                                <div class="insight-icon">🚀</div>
+                                <div class="insight-title">Priority 1: Pricing Optimization</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Context:</strong> HighRadius is priced 33% below BlackLine but has comparable features and higher G2 ratings for "Value for Money".<br><br>
+                                <strong>Action:</strong><br>
+                                • Test 15-20% price increase for new enterprise deals (>$10M ARR customers)<br>
+                                • Introduce "Premium AI" tier at $250K-350K/yr with advanced ML features<br>
+                                • Maintain current pricing for renewals (avoid churn)<br><br>
+                                <strong>Expected Impact:</strong> +$2.5M ARR in Year 1 without customer loss
+                            </div>
+                            <div class="insight-action">
+                                ⏰ Timeline: Implement in Q2 2026 | Owner: VP Revenue
+                            </div>
+                        </div>
+
+                        <div class="insight-card opportunity">
+                            <div class="insight-header">
+                                <div class="insight-icon">🎓</div>
+                                <div class="insight-title">Priority 2: Onboarding UX Revamp</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Context:</strong> "Complex implementation" is #1 complaint in G2 reviews. Billtrust and Versapay score 18% higher on "Ease of Setup".<br><br>
+                                <strong>Action:</strong><br>
+                                • Create "Quick Start" templates for top 5 industries (fintech, manufacturing, retail, healthcare, tech)<br>
+                                • Build guided onboarding wizard (reduce clicks from 47 to <15)<br>
+                                • Offer "White Glove Setup" service at +$15K for enterprise<br><br>
+                                <strong>Expected Impact:</strong> Reduce implementation time from 6 months to 3 months, improve NPS by 12 points
+                            </div>
+                            <div class="insight-action">
+                                ⏰ Timeline: Launch Q3 2026 | Owner: VP Product
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🎯</div>
+                                <div class="insight-title">Priority 3: Mid-Market Offensive</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Context:</strong> Versapay dominates mid-market ($10M-50M ARR) but lacks AI capabilities. Their customers explicitly request "intelligent automation".<br><br>
+                                <strong>Action:</strong><br>
+                                • Launch "HighRadius SMB Edition" at $40K-80K/yr (vs. current $60K-100K)<br>
+                                • Target Versapay customers with "AI Migration" campaign<br>
+                                • Partner with accounting firms (Big 4) for referrals<br><br>
+                                <strong>Expected Impact:</strong> Capture 50-75 mid-market customers in Year 1 (+$3M-5M ARR)
+                            </div>
+                            <div class="insight-action">
+                                ⏰ Timeline: Launch Q2 2026 | Owner: VP Marketing + Sales
+                            </div>
+                        </div>
+
+                        <div class="insight-card warning">
+                            <div class="insight-header">
+                                <div class="insight-icon">🛡️</div>
+                                <div class="insight-title">Priority 4: Defensive - Churn Prevention</div>
+                            </div>
+                            <div class="insight-body">
+                                <strong>Context:</strong> BlackLine aggressively targets HighRadius customers with "Enterprise Upgrade" campaigns. Estimated 8-12% annual churn to BlackLine.<br><br>
+                                <strong>Action:</strong><br>
+                                • Implement "Customer Health Score" monitoring (usage, NPS, support tickets)<br>
+                                • Proactive outreach to at-risk accounts (red flag: <40% feature adoption)<br>
+                                • Offer "Loyalty Pricing" at 10-15% discount for 3-year commits<br><br>
+                                <strong>Expected Impact:</strong> Reduce churn from 12% to 7% (save $2M-3M ARR)
+                            </div>
+                            <div class="insight-action">
+                                ⏰ Timeline: Implement Q2 2026 | Owner: VP Customer Success
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Methodology -->
+                <div class="report-section slide-up">
+                    <h2>🔬 Methodology & Data Sources</h2>
+                    <p class="section-subtitle">How this report was generated</p>
+
+                    <div class="agent-pipeline">
+                        <div class="agent-box">
+                            <div class="agent-icon">🤖</div>
+                            <div class="agent-name">Pricing Agent</div>
+                            <div class="agent-desc">Analyzed pricing pages, sales collateral, public contracts</div>
+                        </div>
+                        <div class="agent-box">
+                            <div class="agent-icon">🔍</div>
+                            <div class="agent-name">Product Agent</div>
+                            <div class="agent-desc">Scraped product pages, feature lists, release notes</div>
+                        </div>
+                        <div class="agent-box">
+                            <div class="agent-icon">⭐</div>
+                            <div class="agent-name">Review Agent</div>
+                            <div class="agent-desc">Processed 2,500+ G2 reviews with sentiment analysis</div>
+                        </div>
+                        <div class="agent-box">
+                            <div class="agent-icon">🎯</div>
+                            <div class="agent-name">Strategy Agent</div>
+                            <div class="agent-desc">Applied frameworks (Porter, BCG) and synthesized insights</div>
+                        </div>
+                    </div>
+
+                    <table class="data-table" style="margin-top: 40px;">
+                        <thead>
+                            <tr>
+                                <th>Data Source</th>
+                                <th>Data Points</th>
+                                <th>Collection Method</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>G2 Reviews</td>
+                                <td>2,487 reviews analyzed</td>
+                                <td>G2 API + Sentiment AI</td>
+                                <td>March 1, 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Pricing Pages</td>
+                                <td>5 competitor pricing pages</td>
+                                <td>Firecrawl web scraping</td>
+                                <td>March 1, 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Product Features</td>
+                                <td>157 features compared</td>
+                                <td>Manual analysis + AI extraction</td>
+                                <td>February 28, 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Public Financials</td>
+                                <td>ARR estimates (BlackLine, SAP, Oracle)</td>
+                                <td>SEC filings, earnings calls</td>
+                                <td>Q4 2025</td>
+                            </tr>
+                            <tr>
+                                <td>Market Research</td>
+                                <td>Gartner, Forrester reports</td>
+                                <td>Analyst reports</td>
+                                <td>Q4 2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 40px; padding: 30px; background: rgba(102, 126, 234, 0.1); border-radius: 12px; border-left: 4px solid #667eea;">
+                        <h3 style="margin-bottom: 15px;">🤖 Powered by Kompete.ai</h3>
+                        <p style="line-height: 1.8;">
+                            This report was automatically generated by Kompete.ai using 4 specialized AI agents and 7 consulting frameworks.
+                            All insights are data-driven and based on publicly available information. This report is delivered monthly to keep
+                            you ahead of competitive shifts.<br><br>
+                            <strong>Next Report:</strong> April 20, 2026 | <strong>Questions?</strong> Contact your Kompete.ai strategist
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Dashboard -->
+            <div class="tab-content" id="tab-dashboard">
+                <h1 style="font-size: 48px; margin-bottom: 40px;">📊 Kompete.ai Dashboard</h1>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Active Customers</div>
+                        <div class="stat-value">1</div>
+                        <div class="stat-change">↑ First customer (HighRadius) onboarded March 2026</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="stat-label">Competitors Tracked</div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-change">BlackLine, Versapay, Billtrust, SAP, Oracle</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: #000;">
+                        <div class="stat-label" style="color: #000;">Reports Generated</div>
+                        <div class="stat-value" style="color: #000;">1</div>
+                        <div class="stat-change" style="color: #000;">28-page strategic report delivered</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="stat-label">Data Sources</div>
+                        <div class="stat-value">2,487</div>
+                        <div class="stat-change">G2 reviews, pricing pages, product docs</div>
+                    </div>
+                </div>
+
+                <div class="report-section" style="margin-top: 40px;">
+                    <h2>🎯 Platform Overview</h2>
+                    <p class="section-subtitle">Multi-customer SaaS platform features</p>
+
+                    <div class="insight-grid">
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📝</div>
+                                <div class="insight-title">Admin Dashboard</div>
+                            </div>
+                            <div class="insight-body">
+                                Manage customer configurations, competitor lists, analysis frameworks, and knowledge libraries. Configure monthly report schedules and customize delivery preferences.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🤖</div>
+                                <div class="insight-title">AI Agent Pipeline</div>
+                            </div>
+                            <div class="insight-body">
+                                4 specialized AI agents work in sequence: Pricing → Product → Review → Strategy. Each agent uses Google Gemini with framework-specific prompts and structured output parsing.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📊</div>
+                                <div class="insight-title">Report Generation</div>
+                            </div>
+                            <div class="insight-body">
+                                Automatic HTML + PDF export. Reports include executive summary, competitor analysis, pricing intelligence, strategic frameworks (Porter, BCG, SWOT), and actionable recommendations.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📚</div>
+                                <div class="insight-title">Knowledge Library</div>
+                            </div>
+                            <div class="insight-body">
+                                Upload customer context (PDFs, presentations, internal docs). AI agents use this context to tailor analysis and recommendations to your specific business goals.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🔔</div>
+                                <div class="insight-title">Monitoring & Alerts</div>
+                            </div>
+                            <div class="insight-body">
+                                Track competitor changes (pricing updates, new features, G2 reviews). Get notified when significant competitive shifts occur between monthly reports.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🔐</div>
+                                <div class="insight-title">Multi-Tenant Security</div>
+                            </div>
+                            <div class="insight-body">
+                                Row-level security ensures complete data isolation. Each customer sees only their own data. JWT authentication, bcrypt password hashing, and HTTPS encryption.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section" style="margin-top: 40px;">
+                    <h2>💰 Pricing & Plans</h2>
+                    <p class="section-subtitle">Flexible pricing for B2B SaaS companies</p>
+
+                    <div class="competitor-grid">
+                        <div class="competitor-card" style="border-left-color: #43e97b;">
+                            <h3>Starter</h3>
+                            <div style="font-size: 48px; font-weight: 900; margin: 20px 0;">$1,500<span style="font-size: 24px; font-weight: 400;">/month</span></div>
+                            <div class="metric-row">
+                                <span class="metric-label">Monthly Reports</span>
+                                <span class="metric-value">1 report</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Competitors Analyzed</span>
+                                <span class="metric-value">5 companies</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">AI Agents</span>
+                                <span class="metric-value">4 agents</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Format</span>
+                                <span class="metric-value">HTML + PDF</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Support</span>
+                                <span class="metric-value">Email support</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card" style="border-left-color: #667eea;">
+                            <h3>Professional</h3>
+                            <div style="font-size: 48px; font-weight: 900; margin: 20px 0;">$2,500<span style="font-size: 24px; font-weight: 400;">/month</span></div>
+                            <div class="metric-row">
+                                <span class="metric-label">Monthly Reports</span>
+                                <span class="metric-value">2 reports</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Competitors Analyzed</span>
+                                <span class="metric-value">10 companies</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">AI Agents</span>
+                                <span class="metric-value">4 agents</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Format</span>
+                                <span class="metric-value">HTML + PDF</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Support</span>
+                                <span class="metric-value">Priority support</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag medium">Most Popular</span>
+                            </div>
+                        </div>
+
+                        <div class="competitor-card" style="border-left-color: #f5576c;">
+                            <h3>Enterprise</h3>
+                            <div style="font-size: 48px; font-weight: 900; margin: 20px 0;">Custom</div>
+                            <div class="metric-row">
+                                <span class="metric-label">Monthly Reports</span>
+                                <span class="metric-value">Unlimited</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Competitors Analyzed</span>
+                                <span class="metric-value">Unlimited</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">AI Agents</span>
+                                <span class="metric-value">Custom agents</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Format</span>
+                                <span class="metric-value">API access</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Support</span>
+                                <span class="metric-value">Dedicated CSM</span>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <span class="tag high">White-label</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: AI Agents -->
+            <div class="tab-content" id="tab-agents">
+                <h1 style="font-size: 48px; margin-bottom: 20px;">🤖 AI Agent Architecture</h1>
+                <p style="font-size: 20px; color: #a0aec0; margin-bottom: 50px;">
+                    Four specialized AI agents work in sequence to deliver McKinsey-quality competitive intelligence
+                </p>
+
+                <div class="agent-pipeline" style="justify-content: center; margin-bottom: 60px;">
+                    <div class="agent-box">
+                        <div class="agent-icon">💰</div>
+                        <div class="agent-name">Pricing Agent</div>
+                        <div class="agent-desc">Extracts pricing data</div>
+                    </div>
+                    <div class="agent-box">
+                        <div class="agent-icon">🔍</div>
+                        <div class="agent-name">Product Agent</div>
+                        <div class="agent-desc">Analyzes features</div>
+                    </div>
+                    <div class="agent-box">
+                        <div class="agent-icon">⭐</div>
+                        <div class="agent-name">Review Agent</div>
+                        <div class="agent-desc">Sentiment analysis</div>
+                    </div>
+                    <div class="agent-box">
+                        <div class="agent-icon">🎯</div>
+                        <div class="agent-name">Strategy Agent</div>
+                        <div class="agent-desc">Synthesis & frameworks</div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>💰 Agent 1: Pricing Intelligence</h2>
+                    <p class="section-subtitle">Analyzes competitor pricing strategies and positioning</p>
+
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="box">
+                            <h3>Input Data</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Public pricing pages (web scraping)</li>
+                                <li>• Sales collateral and case studies</li>
+                                <li>• G2 reviews mentioning price</li>
+                                <li>• SEC filings (public companies)</li>
+                                <li>• Analyst reports (Gartner, Forrester)</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h3>Output Analysis</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Pricing tier comparison table</li>
+                                <li>• Value metric analysis (per-user, per-transaction)</li>
+                                <li>• Discount strategies (annual, volume)</li>
+                                <li>• Price positioning (premium vs. value)</li>
+                                <li>• Pricing change history</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: #2d3748; border-radius: 12px;">
+                        <h3 style="margin-bottom: 15px;">🧠 AI Prompt Engineering</h3>
+                        <p style="color: #cbd5e0; line-height: 1.8;">
+                            The Pricing Agent uses Google Gemini with a specialized prompt that extracts structured pricing data.
+                            The prompt includes few-shot examples, instructs the LLM to identify pricing tiers, extract dollar values,
+                            and classify value metrics (per-seat, per-transaction, per-entity). Output is validated using JSON schema.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>🔍 Agent 2: Product Intelligence</h2>
+                    <p class="section-subtitle">Compares product features and capabilities</p>
+
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="box">
+                            <h3>Input Data</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Product pages and documentation</li>
+                                <li>• Feature comparison pages</li>
+                                <li>• Release notes and changelogs</li>
+                                <li>• Demo videos and screenshots</li>
+                                <li>• API documentation (if public)</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h3>Output Analysis</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Feature comparison matrix</li>
+                                <li>• Product differentiation analysis</li>
+                                <li>• Technology stack assessment</li>
+                                <li>• Integration capabilities</li>
+                                <li>• Product roadmap insights</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: #2d3748; border-radius: 12px;">
+                        <h3 style="margin-bottom: 15px;">🧠 AI Prompt Engineering</h3>
+                        <p style="color: #cbd5e0; line-height: 1.8;">
+                            The Product Agent uses a two-stage approach: (1) Extract features from each competitor's product pages,
+                            (2) Normalize features into a standardized taxonomy for comparison. The LLM identifies unique differentiators,
+                            categorizes features (core vs. advanced), and flags missing capabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>⭐ Agent 3: Review & Sentiment Intelligence</h2>
+                    <p class="section-subtitle">Analyzes customer sentiment from G2 reviews</p>
+
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="box">
+                            <h3>Input Data</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• G2 reviews (via API)</li>
+                                <li>• Capterra reviews</li>
+                                <li>• Trust Radius reviews</li>
+                                <li>• Reddit/Twitter mentions</li>
+                                <li>• Customer case studies</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h3>Output Analysis</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Overall sentiment score (1-5)</li>
+                                <li>• Top praise themes (word clouds)</li>
+                                <li>• Top complaint themes</li>
+                                <li>• Sentiment trend over time</li>
+                                <li>• Competitive gaps (what customers want)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: #2d3748; border-radius: 12px;">
+                        <h3 style="margin-bottom: 15px;">🧠 AI Prompt Engineering</h3>
+                        <p style="color: #cbd5e0; line-height: 1.8;">
+                            The Review Agent processes thousands of reviews using batch analysis. The prompt instructs Gemini to:
+                            (1) Classify sentiment (positive/negative/neutral), (2) Extract key themes using topic modeling,
+                            (3) Identify actionable insights (e.g., "43% of negative reviews mention complex implementation").
+                            Results are aggregated across all competitors for comparative analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>🎯 Agent 4: Strategic Synthesis</h2>
+                    <p class="section-subtitle">Applies consulting frameworks and generates recommendations</p>
+
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="box">
+                            <h3>Input Data</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Outputs from Agents 1-3</li>
+                                <li>• Customer context (uploaded PDFs)</li>
+                                <li>• Industry knowledge library</li>
+                                <li>• Strategic frameworks (Porter, BCG, SWOT)</li>
+                                <li>• Historical reports (trend analysis)</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h3>Output Analysis</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li>• Executive summary (3-5 key insights)</li>
+                                <li>• Porter's Five Forces analysis</li>
+                                <li>• BCG Matrix product positioning</li>
+                                <li>• SWOT analysis</li>
+                                <li>• Strategic recommendations (prioritized)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 25px; background: #2d3748; border-radius: 12px;">
+                        <h3 style="margin-bottom: 15px;">🧠 AI Prompt Engineering</h3>
+                        <p style="color: #cbd5e0; line-height: 1.8;">
+                            The Strategy Agent uses the most sophisticated prompt: it synthesizes all data from previous agents,
+                            applies consulting frameworks (Porter's Five Forces, BCG Matrix, SWOT), and generates actionable recommendations.
+                            The prompt includes examples from McKinsey reports to teach the LLM strategic thinking patterns.
+                            Outputs are structured by priority (P1: Critical, P2: High-Impact, P3: Quick Wins).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>🛠️ Technical Architecture</h2>
+                    <p class="section-subtitle">How the AI pipeline is built</p>
+
+                    <div class="insight-grid">
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🧠</div>
+                                <div class="insight-title">Google Gemini API</div>
+                            </div>
+                            <div class="insight-body">
+                                Using Gemini Pro for all agents. Average cost: $0.10/API call. Batch processing for reviews (1,000 reviews = $2). Total cost per report: ~$5-10 in API fees.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📝</div>
+                                <div class="insight-title">Structured Output</div>
+                            </div>
+                            <div class="insight-body">
+                                All agents use JSON schema validation. Prompts instruct the LLM to return structured data (tables, lists, scores). Python code parses and validates output before storage.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🔄</div>
+                                <div class="insight-title">Sequential Pipeline</div>
+                            </div>
+                            <div class="insight-body">
+                                Agents run sequentially: Pricing → Product → Review → Strategy. Each agent's output becomes input for the next. Total runtime: ~10 minutes per report (5 competitors).
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📚</div>
+                                <div class="insight-title">Knowledge Library</div>
+                            </div>
+                            <div class="insight-body">
+                                Customer-uploaded PDFs are embedded using text-embedding-004. Strategy Agent uses RAG (retrieval-augmented generation) to incorporate customer context into recommendations.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🔍</div>
+                                <div class="insight-title">Data Collection</div>
+                            </div>
+                            <div class="insight-body">
+                                Firecrawl API for web scraping (pricing pages, product docs). G2 API for reviews. Scraped data is cached for 30 days to minimize API costs.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📊</div>
+                                <div class="insight-title">Report Generation</div>
+                            </div>
+                            <div class="insight-body">
+                                HTML templates with Jinja2. CSS styling for professional look. Charts generated with Chart.js. PDF export using WeasyPrint. Reports stored in S3 for customer access.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: About -->
+            <div class="tab-content" id="tab-about">
+                <h1 style="font-size: 48px; margin-bottom: 20px;">About Kompete.ai</h1>
+                <p style="font-size: 20px; color: #a0aec0; margin-bottom: 50px;">
+                    McKinsey-quality competitive intelligence, delivered monthly, powered by AI
+                </p>
+
+                <div class="report-section">
+                    <h2>🚀 The Vision</h2>
+                    <p class="section-subtitle">Democratize competitive intelligence for every B2B SaaS company</p>
+
+                    <div style="font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                        <p style="margin-bottom: 20px;">
+                            Most B2B SaaS companies struggle with competitive intelligence:
+                        </p>
+                        <ul style="margin-left: 30px; margin-bottom: 30px;">
+                            <li style="margin-bottom: 10px;">📊 <strong>73% of product leaders</strong> say they lack competitive visibility</li>
+                            <li style="margin-bottom: 10px;">⏰ Teams waste <strong>10+ hours/week</strong> manually tracking competitors</li>
+                            <li style="margin-bottom: 10px;">💰 McKinsey charges <strong>$500K+</strong> for one-time competitive analysis</li>
+                            <li style="margin-bottom: 10px;">🔍 Existing tools (Klue, Kompyte) only <strong>monitor</strong> — they don't analyze strategically</li>
+                        </ul>
+
+                        <p style="margin-bottom: 20px;">
+                            <strong>Kompete.ai</strong> solves this by combining AI automation with proven consulting frameworks:
+                        </p>
+                        <ul style="margin-left: 30px; margin-bottom: 30px;">
+                            <li style="margin-bottom: 10px;">🤖 <strong>4 AI agents</strong> analyze pricing, product, reviews, and strategy</li>
+                            <li style="margin-bottom: 10px;">📊 <strong>Consulting frameworks</strong> built-in (Porter's Five Forces, BCG Matrix, SWOT)</li>
+                            <li style="margin-bottom: 10px;">📄 <strong>20-30 page reports</strong> delivered monthly (HTML + PDF)</li>
+                            <li style="margin-bottom: 10px;">💵 <strong>99% cheaper</strong> than consulting ($1,500-2,500/mo vs. $500K)</li>
+                        </ul>
+
+                        <p style="margin-bottom: 20px;">
+                            <strong>Result:</strong> B2B SaaS companies make better strategic decisions on product, pricing, and positioning —
+                            without hiring analysts or expensive consultants.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>📈 Market Opportunity</h2>
+                    <p class="section-subtitle">$3B addressable market, growing 25% YoY</p>
+
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">TAM</div>
+                            <div class="stat-value">$12B</div>
+                            <div class="stat-change">All B2B SaaS companies globally</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <div class="stat-label">SAM</div>
+                            <div class="stat-value">$3B</div>
+                            <div class="stat-change">B2B SaaS $10M+ ARR</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: #000;">
+                            <div class="stat-label" style="color: #000;">SOM</div>
+                            <div class="stat-value" style="color: #000;">$300M</div>
+                            <div class="stat-change" style="color: #000;">3-year capture target</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <div class="stat-label">Growth Rate</div>
+                            <div class="stat-value">25%</div>
+                            <div class="stat-change">YoY market growth (SaaS proliferation)</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                        <p style="margin-bottom: 20px;">
+                            <strong>Proven demand:</strong> Competitors like Klue ($2K-5K/mo) and Kompyte ($1.5K-3K/mo) have 15,000+ customers combined.
+                        </p>
+                        <p>
+                            <strong>Our advantage:</strong> We're the first AI-native strategic competitive intelligence platform.
+                            Competitors focus on monitoring (Slack alerts, dashboards). We deliver McKinsey-quality strategic analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>💼 Business Model</h2>
+                    <p class="section-subtitle">Recurring SaaS subscriptions with 97% gross margins</p>
+
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="box">
+                            <h3>Pricing Tiers</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li style="margin-bottom: 10px;">💚 <strong>Starter:</strong> $1,500/mo (1 report, 5 competitors)</li>
+                                <li style="margin-bottom: 10px;">💙 <strong>Professional:</strong> $2,500/mo (2 reports, 10 competitors)</li>
+                                <li style="margin-bottom: 10px;">💜 <strong>Enterprise:</strong> Custom (unlimited, API access, white-label)</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h3>Unit Economics (at scale)</h3>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li style="margin-bottom: 10px;">💰 <strong>COGS:</strong> $38/customer/month</li>
+                                <li style="margin-bottom: 10px;">📊 <strong>Gross Margin:</strong> 97%</li>
+                                <li style="margin-bottom: 10px;">🎯 <strong>LTV:CAC:</strong> 13.5:1</li>
+                                <li style="margin-bottom: 10px;">📈 <strong>Break-even:</strong> 1 customer</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; padding: 30px; background: rgba(67, 233, 123, 0.1); border-radius: 12px; border-left: 4px solid #43e97b;">
+                        <h3 style="margin-bottom: 15px; color: #43e97b;">💡 Capital Efficiency</h3>
+                        <div style="font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                            <strong>MVP Cost:</strong> $91 (7-week development sprint)<br>
+                            <strong>Year 1 Operating Costs:</strong> $10,500 (infrastructure + APIs)<br>
+                            <strong>Year 1 Revenue (25 customers):</strong> $200,000<br>
+                            <strong>Year 1 Gross Profit:</strong> $189,500 (95% margin)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>🏆 Traction</h2>
+                    <p class="section-subtitle">First customer committed, product launching March 2026</p>
+
+                    <div class="insight-grid">
+                        <div class="insight-card opportunity">
+                            <div class="insight-header">
+                                <div class="insight-icon">✅</div>
+                                <div class="insight-title">First Customer: HighRadius</div>
+                            </div>
+                            <div class="insight-body">
+                                $100M+ ARR fintech company committed as first customer. First report delivered March 20, 2026.
+                                Analyzing 5 competitors: BlackLine, Versapay, Billtrust, SAP, Oracle.
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">📋</div>
+                                <div class="insight-title">Product Status</div>
+                            </div>
+                            <div class="insight-body">
+                                7-week sprint to March 20, 2026. Planning complete: 54 issues, 129 story points.
+                                Tech stack validated for production (Docker, PostgreSQL, S3, Sentry, CI/CD).
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <div class="insight-header">
+                                <div class="insight-icon">🎯</div>
+                                <div class="insight-title">Validation Milestones</div>
+                            </div>
+                            <div class="insight-body">
+                                March 20: First report delivered | April: Customers #2-3 onboarded |
+                                May-June: 10 customers, product-market fit validation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>👨‍💼 Team</h2>
+                    <p class="section-subtitle">Founder-led, capital-efficient execution</p>
+
+                    <div style="font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                        <p style="margin-bottom: 20px;">
+                            <strong>Prateek Kurkanji</strong> - Founder<br>
+                            [Add your background: technical expertise, business acumen, domain knowledge]
+                        </p>
+
+                        <div style="margin-top: 30px;">
+                            <strong>Why This Team Can Win:</strong>
+                            <ul style="margin-left: 30px; margin-top: 15px;">
+                                <li style="margin-bottom: 10px;">💻 <strong>Technical capability:</strong> Building solo with Claude Code (70% faster)</li>
+                                <li style="margin-bottom: 10px;">📊 <strong>Business acumen:</strong> Comprehensive planning (200+ pages documentation)</li>
+                                <li style="margin-bottom: 10px;">💰 <strong>Capital efficiency:</strong> $91 to build MVP (shows resourcefulness)</li>
+                                <li style="margin-bottom: 10px;">⚡ <strong>Execution speed:</strong> 7-week sprint from idea to first customer</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <strong>Hiring Plan (Post-PMF):</strong>
+                            <ul style="margin-left: 30px; margin-top: 15px;">
+                                <li style="margin-bottom: 10px;">Month 6: Customer Success Manager (scale support)</li>
+                                <li style="margin-bottom: 10px;">Month 9: SDR (outbound sales)</li>
+                                <li style="margin-bottom: 10px;">Month 12: Full-stack Engineer (scale product)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>🔮 3-Year Vision</h2>
+                    <p class="section-subtitle">"The Gong for competitive intelligence"</p>
+
+                    <div style="font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                        <div style="margin-bottom: 30px;">
+                            <strong style="font-size: 24px;">Year 1 (2026):</strong> 25-50 customers, $40K MRR, product-market fit validated
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <strong style="font-size: 24px;">Year 2 (2027):</strong> 100+ customers, $150K MRR, expand to adjacencies
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <strong style="font-size: 24px;">Year 3 (2028):</strong> 500+ customers, $750K MRR ($9M ARR), category leader
+                        </div>
+
+                        <div style="margin-top: 40px; padding: 30px; background: rgba(102, 126, 234, 0.1); border-radius: 12px; border-left: 4px solid #667eea;">
+                            <h3 style="margin-bottom: 15px; color: #667eea;">🎯 Mission</h3>
+                            <p style="font-size: 20px;">
+                                Democratize competitive intelligence for every B2B SaaS company
+                            </p>
+                            <p style="margin-top: 15px;">
+                                B2B SaaS companies make better strategic decisions (product, pricing, positioning).
+                                Faster innovation. Competitive advantage democratized — not just for enterprise with big budgets.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h2>📞 Contact</h2>
+                    <p class="section-subtitle">Get in touch to learn more</p>
+
+                    <div style="font-size: 18px; line-height: 1.8; color: #cbd5e0;">
+                        <p style="margin-bottom: 15px;"><strong>Email:</strong> [your-email@kompete.ai]</p>
+                        <p style="margin-bottom: 15px;"><strong>LinkedIn:</strong> [Your LinkedIn]</p>
+                        <p style="margin-bottom: 15px;"><strong>Website:</strong> kompete.ai (launching March 2026)</p>
+                        <p style="margin-bottom: 15px;"><strong>Location:</strong> [Your Location]</p>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <button class="cta-button" onclick="alert('Contact: [your-email@kompete.ai]')">
+                            Schedule a Demo →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterDemo() {
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('app').classList.add('active');
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animate bars on page load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bar-fill');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

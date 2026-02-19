@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratist 45-Day Sprint Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'stratist-navy': '#0F1F3D',
+                        'deep-blue': '#1E3A8A',
+                        'intelligence-blue': '#3B82F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .gantt-bar {
+            height: 32px;
+            border-radius: 6px;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gantt-bar:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+        .task-row {
+            position: relative;
+            height: 48px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .week-header {
+            background: #F3F4F6;
+            border-right: 1px solid #D1D5DB;
+            min-width: 100px;
+        }
+        .today-marker {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #EF4444;
+            z-index: 10;
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .checklist-item:hover {
+            background: #F9FAFB;
+        }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-stratist-navy to-deep-blue text-white py-6 px-6 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-1">Stratist 45-Day Sprint Tracker</h1>
+                <p class="text-blue-200">Launch Target: March 20, 2026 • <span id="daysRemaining">49 days remaining</span></p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm text-blue-300 mb-1">Overall Progress</div>
+                <div class="text-4xl font-bold" id="overallProgress">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Planning Complete Banner -->
+        <div class="bg-green-50 border-l-4 border-green-500 p-6 mb-8 rounded-lg shadow">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <svg class="h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="ml-3 flex-1">
+                    <h3 class="text-lg font-bold text-green-800 mb-2">✅ Planning Phase Complete!</h3>
+                    <div class="text-sm text-green-700 space-y-1">
+                        <p><strong>Sprint Setup Completed:</strong> February 1, 2026</p>
+                        <div class="grid grid-cols-2 gap-4 mt-3">
+                            <div>
+                                <p>✓ 49 issues created in Linear</p>
+                                <p>✓ 7 weekly cycles configured</p>
+                                <p>✓ 120 story points allocated</p>
+                                <p>✓ 57 dependencies mapped</p>
+                            </div>
+                            <div>
+                                <p>✓ 4 labels (Dev, QA, Product, Design)</p>
+                                <p>✓ 4 priority levels set</p>
+                                <p>✓ Multi-customer architecture designed</p>
+                                <p>✓ PRDs written for all issues</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-green-300">
+                            <p class="font-semibold">🚀 Ready to Build! Start with PRI-5 (Database Setup)</p>
+                            <p class="text-xs mt-1">Linear: <a href="https://linear.app/pricio/team/PRI/active" class="underline">https://linear.app/pricio/team/PRI/active</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-semibold text-gray-600 uppercase mb-2">Weeks Remaining</div>
+                <div class="text-3xl font-bold text-stratist-navy" id="weeksRemaining">7</div>
+                <div class="text-sm text-gray-500 mt-1">of 7 weeks</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-semibold text-gray-600 uppercase mb-2">Tasks Complete</div>
+                <div class="text-3xl font-bold text-green-600" id="tasksComplete">0</div>
+                <div class="text-sm text-gray-500 mt-1">of <span id="totalTasks">49</span> tasks</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-semibold text-gray-600 uppercase mb-2">Current Week</div>
+                <div class="text-3xl font-bold text-intelligence-blue" id="currentWeek">Week 1</div>
+                <div class="text-sm text-gray-500 mt-1">Foundation + Admin</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-semibold text-gray-600 uppercase mb-2">At Risk</div>
+                <div class="text-3xl font-bold text-orange-600" id="tasksAtRisk">0</div>
+                <div class="text-sm text-gray-500 mt-1">tasks behind</div>
+            </div>
+        </div>
+
+        <!-- Progress by Week -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-stratist-navy mb-6">Progress by Week</h2>
+            <canvas id="weeklyProgressChart" style="max-height: 300px;"></canvas>
+        </div>
+
+        <!-- Gantt Chart -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Timeline View</h2>
+                <div class="text-sm text-gray-600">
+                    <span class="inline-block w-4 h-4 bg-green-500 rounded mr-2"></span>Completed
+                    <span class="inline-block w-4 h-4 bg-blue-500 rounded ml-4 mr-2"></span>In Progress
+                    <span class="inline-block w-4 h-4 bg-gray-300 rounded ml-4 mr-2"></span>Not Started
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <div class="gantt-container" style="min-width: 900px;">
+                    <!-- Week headers -->
+                    <div class="flex border-b-2 border-gray-300 mb-4">
+                        <div class="w-64 py-2 px-4 font-semibold text-gray-700"></div>
+                        <div class="flex-1 grid grid-cols-7 gap-1">
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 1<br><span class="text-[10px] text-gray-500">Jan 31-Feb 6</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 2<br><span class="text-[10px] text-gray-500">Feb 7-13</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 3<br><span class="text-[10px] text-gray-500">Feb 14-20</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 4<br><span class="text-[10px] text-gray-500">Feb 21-27</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 5<br><span class="text-[10px] text-gray-500">Feb 28-Mar 6</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 6<br><span class="text-[10px] text-gray-500">Mar 7-13</span></div>
+                            <div class="week-header py-2 px-2 text-center text-xs font-semibold text-gray-700">Week 7<br><span class="text-[10px] text-gray-500">Mar 14-20</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Gantt bars -->
+                    <div class="gantt-rows">
+                        <!-- Week 1: Foundation + Admin Dashboard -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 1: Foundation + Admin</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-blue-500" style="left: 0%; width: 14.2%;" data-week="1">Week 1</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 2: Data Pipeline + Knowledge -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 2: Data + Knowledge</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 14.2%; width: 14.2%;" data-week="2">Week 2</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 3: Agent Development (Framework-Driven) -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 3: Agents (Framework-Driven)</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 28.4%; width: 14.2%;" data-week="3">Week 3</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 4: Synthesis Agent + Admin Review -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 4: Synthesis + Admin Review</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 42.6%; width: 14.2%;" data-week="4">Week 4</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 5: Report Generation -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 5: Report Generation</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 56.8%; width: 14.2%;" data-week="5">Week 5</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 6: Customer Context + Testing -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 6: Customer Context + Testing</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 71%; width: 14.2%;" data-week="6">Week 6</div>
+                            </div>
+                        </div>
+
+                        <!-- Week 7: Polish & Launch -->
+                        <div class="flex items-center mb-1">
+                            <div class="w-64 py-2 px-4 text-sm font-medium text-gray-700">Week 7: Polish & Launch</div>
+                            <div class="flex-1 relative" style="height: 48px;">
+                                <div class="gantt-bar bg-gray-300" style="left: 85.2%; width: 14.2%;" data-week="7">Week 7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 1 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week1Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 1: Foundation + Admin Dashboard (Jan 31 - Feb 6)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-blue-600" id="week1Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> Admin dashboard live + data collection working for 1 competitor</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Admin dashboard functional (edit frameworks, upload PDFs) + JSON files with BlackLine data + 50 G2 reviews</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Set up PostgreSQL database (including admin tables)</div>
+                        <div class="text-sm text-gray-600">Install PostgreSQL, create database, run schema migrations (frameworks, knowledge_snippets, agent_output_overrides)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Admin Dashboard UI (React + Tailwind)</div>
+                        <div class="text-sm text-gray-600">Create React app, set up Tailwind CSS, basic routing</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Frameworks Manager (admin feature)</div>
+                        <div class="text-sm text-gray-600">CRUD interface for 5 consulting frameworks</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Knowledge Library (admin feature)</div>
+                        <div class="text-sm text-gray-600">Interface for adding URLs, text, PDF uploads with tagging</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build PDF processing pipeline</div>
+                        <div class="text-sm text-gray-600">PyPDF2/pdfplumber + Gemini Flash auto-summarization</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Integrate Firecrawl API</div>
+                        <div class="text-sm text-gray-600">Sign up for Firecrawl, get API key, test web scraping</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Integrate G2 API (or scraper)</div>
+                        <div class="text-sm text-gray-600">Fetch BlackLine reviews from G2, parse JSON response</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 5 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build data normalization scripts</div>
+                        <div class="text-sm text-gray-600">HTML → JSON schema for pricing, reviews</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Upload Gartner PDF → Extract insights</div>
+                        <div class="text-sm text-gray-600">Verify PDF upload, text extraction, Gemini summarization works</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week1')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Scrape BlackLine website + G2 reviews</div>
+                        <div class="text-sm text-gray-600">Verify data extracted correctly, 50+ reviews captured</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 2 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 2 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week2Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 2: Data Pipeline + Knowledge Accumulation (Feb 7 - Feb 13)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week2Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> Full data collection for 4 competitors + knowledge library populated</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Database with BlackLine, FloQast, Anaplan, Planful data + 10+ knowledge snippets</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Scrape FloQast pricing + reviews</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Scrape Anaplan pricing + reviews</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Scrape Planful pricing + reviews</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Collect product announcements (blogs/press releases)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Store all data in PostgreSQL</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 3 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Data quality validation (>90% fields populated)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 3 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week2')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Populate knowledge library (Reddit, podcasts, PDFs)</div>
+                        <div class="text-sm text-gray-600">Add 10+ high-quality snippets with tags</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 6 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 3 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week3Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 3: Agent Development (Framework-Driven) (Feb 14 - Feb 20)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week3Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> 4 core agents generating intelligence using database frameworks + knowledge</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Agent outputs for HighRadius vs BlackLine + framework edits propagate</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Set up Gemini API integration</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Pricing Analysis Agent</div>
+                        <div class="text-sm text-gray-600">Prompt engineering + code to call Gemini API</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Product Intelligence Agent</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Review Intelligence Agent</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build knowledge injection logic</div>
+                        <div class="text-sm text-gray-600">Agents pull relevant snippets based on tags</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Edit framework → Regenerate agent output</div>
+                        <div class="text-sm text-gray-600">Verify framework edits in admin propagate to agent outputs</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week3')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Generate insights for HighRadius vs BlackLine</div>
+                        <div class="text-sm text-gray-600">Review agent outputs, validate JSON structure</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 4 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 4 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week4Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 4: Synthesis Agent + Admin Review (Feb 21 - Feb 27)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week4Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> Strategy agent synthesizing insights + agent output review</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Threat assessment + recommendations + admin can review/override outputs</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Strategy Consulting Agent</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 10 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Load 5 consulting frameworks into database</div>
+                        <div class="text-sm text-gray-600">Porter's Five Forces, BCG Matrix, Strategic Positioning, Crossing the Chasm, Jobs-to-be-Done</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build cross-signal pattern detection</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build threat matrix generation</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Agent Output Review feature (admin)</div>
+                        <div class="text-sm text-gray-600">Preview/override agent outputs before report generation</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Preview outputs → Override → Verify applied</div>
+                        <div class="text-sm text-gray-600">Ensure overrides propagate to final report</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week4')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Generate strategic recommendations for HighRadius</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 4 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 5 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week5Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 5: Report Generation (Feb 28 - Mar 6)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week5Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> HTML report rendering</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Beautiful HTML report with charts + insights</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week5')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build HTML report template</div>
+                        <div class="text-sm text-gray-600">Based on landing-page-v2.html style, Jinja2 templating</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 10 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week5')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Integrate Chart.js</div>
+                        <div class="text-sm text-gray-600">Pricing comparison charts, review sentiment visualization</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week5')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build report rendering pipeline</div>
+                        <div class="text-sm text-gray-600">Agent outputs → HTML template with data injection</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week5')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Add PDF export functionality</div>
+                        <div class="text-sm text-gray-600">WeasyPrint integration for HTML → PDF</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week5')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Generate full report for HighRadius vs 4 competitors</div>
+                        <div class="text-sm text-gray-600">Verify all sections render, charts display, no placeholder text</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 4 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 6 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week6Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 6: Customer Context Manager + Testing (Mar 7 - Mar 13)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week6Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> Customer context management + end-to-end testing</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Report references HighRadius's positioning + admin dashboard edits propagate to final report</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Build Customer Context Manager (admin feature)</div>
+                        <div class="text-sm text-gray-600">Edit ARR, competitors, positioning, goals</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Integrate customer context into agent prompts</div>
+                        <div class="text-sm text-gray-600">Dynamically inject customer context from database</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Create manual feedback survey email</div>
+                        <div class="text-sm text-gray-600">Post-report email template (sent 7 days after delivery)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Set up prediction tracking spreadsheet</div>
+                        <div class="text-sm text-gray-600">Manual spreadsheet for tracking agent predictions</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 1 hour</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">End-to-end testing (admin edits → report changes)</div>
+                        <div class="text-sm text-gray-600">Test frameworks, knowledge, customer context, agent overrides all propagate</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Edit customer context → Regenerate report</div>
+                        <div class="text-sm text-gray-600">Verify personalization applied (HighRadius positioning visible)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: QA • Estimate: 2 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week6')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Test: Generate personalized report with customer context</div>
+                        <div class="text-sm text-gray-600">Final validation of full personalization system</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 3 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 7 Checklist -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8" id="week7Section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-stratist-navy">Week 7: Polish & Launch (Mar 14 - Mar 20)</h2>
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Progress:</span>
+                    <span class="font-bold text-gray-600" id="week7Progress">0%</span>
+                </div>
+            </div>
+            <div class="mb-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm text-gray-800"><strong>Goal:</strong> Polish + ship</p>
+                <p class="text-xs text-gray-600 mt-1"><strong>Success Metric:</strong> Report delivered to HighRadius on March 20, 2026 + admin dashboard fully functional</p>
+            </div>
+            <div class="space-y-2">
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Bug fixes (admin dashboard + report pipeline)</div>
+                        <div class="text-sm text-gray-600">Address all critical bugs found in testing</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 8 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Report quality review</div>
+                        <div class="text-sm text-gray-600">Compare to sample quality (Enterprise Financial Close example)</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Admin dashboard UI/UX polish</div>
+                        <div class="text-sm text-gray-600">Final design improvements, loading states, error handling</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 6 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Set up email delivery (SendGrid/Resend)</div>
+                        <div class="text-sm text-gray-600">Configure email service, test PDF delivery</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 3 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Generate Month 1 report for HighRadius</div>
+                        <div class="text-sm text-gray-600">Using admin-curated frameworks + knowledge snippets</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Product • Estimate: 4 hours</div>
+                    </div>
+                </div>
+                <div class="checklist-item flex items-start p-3 rounded cursor-pointer" onclick="toggleTask(this, 'week7')">
+                    <input type="checkbox" class="mt-1 mr-3 h-5 w-5 text-blue-600" onchange="updateProgress()">
+                    <div class="flex-1">
+                        <div class="font-medium text-gray-800">Documentation</div>
+                        <div class="text-sm text-gray-600">How to run, maintain, use admin dashboard</div>
+                        <div class="text-xs text-gray-500 mt-1">Owner: Dev • Estimate: 3 hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Tracker -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-stratist-navy mb-6">Risk Tracker</h2>
+            <div class="space-y-4">
+                <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="font-bold text-gray-800">Data Collection Fails</div>
+                        <span class="text-xs bg-red-200 text-red-800 px-2 py-1 rounded font-semibold">HIGH</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mb-2">Firecrawl API or G2 scraping may not work reliably</div>
+                    <div class="text-sm font-semibold text-gray-800 mb-1">Mitigation:</div>
+                    <div class="text-sm text-gray-600">Manual fallback—scrape data manually if API fails (Week 2)</div>
+                </div>
+                <div class="border-l-4 border-orange-500 bg-orange-50 p-4 rounded">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="font-bold text-gray-800">Agent Output Quality Poor</div>
+                        <span class="text-xs bg-orange-200 text-orange-800 px-2 py-1 rounded font-semibold">MEDIUM</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mb-2">Gemini prompts may not generate high-quality insights</div>
+                    <div class="text-sm font-semibold text-gray-800 mb-1">Mitigation:</div>
+                    <div class="text-sm text-gray-600">Iterate on prompts Week 3-4, human review outputs (Week 4)</div>
+                </div>
+                <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 rounded">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="font-bold text-gray-800">Report Not Ready by March 20</div>
+                        <span class="text-xs bg-yellow-200 text-yellow-800 px-2 py-1 rounded font-semibold">MEDIUM</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mb-2">Scope creep or delays could push launch date</div>
+                    <div class="text-sm font-semibold text-gray-800 mb-1">Mitigation:</div>
+                    <div class="text-sm text-gray-600">Daily standups Week 6-7, cut scope if needed (e.g., remove charts)</div>
+                </div>
+                <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="font-bold text-gray-800">Gemini API Latency/Cost</div>
+                        <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded font-semibold">LOW</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mb-2">API costs or slow response times could be an issue</div>
+                    <div class="text-sm font-semibold text-gray-800 mb-1">Mitigation:</div>
+                    <div class="text-sm text-gray-600">Cache agent outputs, use Gemini Flash for faster/cheaper results (Week 3)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions & Notes -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8 no-print">
+            <h2 class="text-2xl font-bold text-stratist-navy mb-6">Quick Actions</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-gray-800 mb-3">Daily Standup Questions</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• What did I complete yesterday?</li>
+                        <li>• What am I working on today?</li>
+                        <li>• Any blockers?</li>
+                        <li>• Am I on track for this week's goal?</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-800 mb-3">Weekly Review Questions</h3>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li>• Did we hit this week's success metric?</li>
+                        <li>• What risks materialized?</li>
+                        <li>• What should we adjust for next week?</li>
+                        <li>• Are we still on track for March 20?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Calculate days remaining
+        function updateDaysRemaining() {
+            const today = new Date();
+            const launchDate = new Date('2026-03-20');
+            const diffTime = launchDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('daysRemaining').textContent = diffDays + ' days remaining';
+
+            const weeksRemaining = Math.ceil(diffDays / 7);
+            document.getElementById('weeksRemaining').textContent = weeksRemaining;
+        }
+
+        // Update progress calculations
+        function updateProgress() {
+            // Count all checkboxes
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+
+            const totalTasks = allCheckboxes.length;
+            const completedTasks = checkedCheckboxes.length;
+            const progressPercent = Math.round((completedTasks / totalTasks) * 100);
+
+            // Update overall progress
+            document.getElementById('overallProgress').textContent = progressPercent + '%';
+            document.getElementById('tasksComplete').textContent = completedTasks;
+            document.getElementById('totalTasks').textContent = totalTasks;
+
+            // Update week-specific progress
+            updateWeekProgress('week1', 11);
+            updateWeekProgress('week2', 7);
+            updateWeekProgress('week3', 7);
+            updateWeekProgress('week4', 7);
+            updateWeekProgress('week5', 5);
+            updateWeekProgress('week6', 7);
+            updateWeekProgress('week7', 6);
+
+            // Update Gantt chart colors
+            updateGanttColors();
+
+            // Save to localStorage
+            saveProgress();
+        }
+
+        function updateWeekProgress(weekId, totalTasksInWeek) {
+            const weekSection = document.getElementById(weekId + 'Section');
+            if (!weekSection) return;
+
+            const checkboxes = weekSection.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = weekSection.querySelectorAll('input[type="checkbox"]:checked');
+
+            const weekProgress = Math.round((checkedBoxes.length / checkboxes.length) * 100);
+            const progressElement = document.getElementById(weekId + 'Progress');
+            if (progressElement) {
+                progressElement.textContent = weekProgress + '%';
+            }
+        }
+
+        function updateGanttColors() {
+            // Update Week 1
+            const week1Progress = getWeekProgress('week1');
+            const week1Bar = document.querySelector('[data-week="1"]');
+            if (week1Progress === 100) {
+                week1Bar.classList.remove('bg-blue-500', 'bg-gray-300');
+                week1Bar.classList.add('bg-green-500');
+            } else if (week1Progress > 0) {
+                week1Bar.classList.remove('bg-gray-300', 'bg-green-500');
+                week1Bar.classList.add('bg-blue-500');
+            }
+
+            // Similar for other weeks...
+            for (let i = 2; i <= 7; i++) {
+                const weekProgress = getWeekProgress('week' + i);
+                const weekBar = document.querySelector(`[data-week="${i}"]`);
+                if (!weekBar) continue;
+
+                if (weekProgress === 100) {
+                    weekBar.classList.remove('bg-blue-500', 'bg-gray-300');
+                    weekBar.classList.add('bg-green-500');
+                } else if (weekProgress > 0) {
+                    weekBar.classList.remove('bg-gray-300', 'bg-green-500');
+                    weekBar.classList.add('bg-blue-500');
+                }
+            }
+        }
+
+        function getWeekProgress(weekId) {
+            const weekSection = document.getElementById(weekId + 'Section');
+            if (!weekSection) return 0;
+
+            const checkboxes = weekSection.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = weekSection.querySelectorAll('input[type="checkbox"]:checked');
+
+            return Math.round((checkedBoxes.length / checkboxes.length) * 100);
+        }
+
+        function toggleTask(element, weekId) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            updateProgress();
+        }
+
+        // Save/load progress from localStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const progress = {};
+
+            checkboxes.forEach((checkbox, index) => {
+                progress[index] = checkbox.checked;
+            });
+
+            localStorage.setItem('stratistProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('stratistProgress');
+            if (!saved) return;
+
+            const progress = JSON.parse(saved);
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach((checkbox, index) => {
+                if (progress[index]) {
+                    checkbox.checked = true;
+                }
+            });
+
+            updateProgress();
+        }
+
+        // Initialize chart
+        function initChart() {
+            const ctx = document.getElementById('weeklyProgressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'],
+                    datasets: [{
+                        label: 'Progress (%)',
+                        data: [0, 0, 0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(156, 163, 175, 0.8)',
+                            'rgba(156, 163, 175, 0.8)',
+                            'rgba(156, 163, 175, 0.8)',
+                            'rgba(156, 163, 175, 0.8)',
+                            'rgba(156, 163, 175, 0.8)',
+                            'rgba(156, 163, 175, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(156, 163, 175, 1)',
+                            'rgba(156, 163, 175, 1)',
+                            'rgba(156, 163, 175, 1)',
+                            'rgba(156, 163, 175, 1)',
+                            'rgba(156, 163, 175, 1)',
+                            'rgba(156, 163, 175, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDaysRemaining();
+            loadProgress();
+            initChart();
+        });
+    </script>
+
+</body>
+</html>

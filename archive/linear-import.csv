@@ -1,0 +1,50 @@
+Title,Description,Priority,Labels,Due Date,Estimate
+"Set up PostgreSQL database (including admin tables)","Install PostgreSQL, create database, run schema migrations. Tables: competitors, customers, pricing_snapshots, product_announcements, reviews, agent_outputs, reports, frameworks, knowledge_snippets, agent_output_overrides",Urgent,Week-1,2026-02-06,4h
+"Build Admin Dashboard UI (React + Tailwind)","Create React 18+ app with Tailwind CSS, set up React Router, create basic layout/navigation",Urgent,Week-1,2026-02-06,6h
+"Build Frameworks Manager (admin feature)","CRUD interface for 5 consulting frameworks. List/edit frameworks, preview in agent prompts, save to database",Urgent,Week-1,2026-02-06,8h
+"Build Knowledge Library (admin feature)","Add knowledge snippets (URL, text, PDF). Tagging system, relevance scoring 1-10, search/filter by tags",Urgent,Week-1,2026-02-06,8h
+"Build PDF processing pipeline","PyPDF2/pdfplumber + Gemini Flash auto-summarization. Extract text, summarize, extract insights, store in knowledge_snippets",Urgent,Week-1,2026-02-06,6h
+"Integrate Firecrawl API","Sign up for Firecrawl, get API key, write wrapper for scraping, test with BlackLine",High,Week-1,2026-02-06,4h
+"Integrate G2 API (or scraper)","Fetch BlackLine reviews from G2, parse review data (rating, pros, cons, date), store in reviews table",High,Week-1,2026-02-06,5h
+"Build data normalization scripts","HTML to JSON schema for company info, pricing signals, review metrics",High,Week-1,2026-02-06,6h
+"Test: Upload Gartner PDF and Extract insights","Verify PDF upload, text extraction, Gemini summarization works. Check insights visible in knowledge library",Medium,Week-1,2026-02-06,2h
+"Test: Scrape BlackLine website + G2 reviews","Verify data extracted correctly, 50+ reviews captured, data stored in PostgreSQL",Medium,Week-1,2026-02-06,2h
+"Scrape FloQast pricing + reviews","Use Firecrawl to scrape FloQast website. Extract positioning, features, integrations, 50+ G2 reviews",Urgent,Week-2,2026-02-13,4h
+"Scrape Anaplan pricing + reviews","Use Firecrawl to scrape Anaplan website. Extract positioning, features, integrations, 50+ G2 reviews",Urgent,Week-2,2026-02-13,4h
+"Scrape Planful pricing + reviews","Use Firecrawl to scrape Planful website. Extract positioning, features, integrations, 50+ G2 reviews",Urgent,Week-2,2026-02-13,4h
+"Collect product announcements (blogs/press releases)","Scrape competitor blogs and press release pages. Last 90 days of announcements",High,Week-2,2026-02-13,6h
+"Store all data in PostgreSQL","Ensure all scraped data stored in: competitors, pricing_snapshots, product_announcements, reviews",High,Week-2,2026-02-13,3h
+"Data quality validation (90% fields populated)","Validate 90% required fields populated, no duplicates, dates parsed correctly, review counts match G2",Medium,Week-2,2026-02-13,3h
+"Populate knowledge library (Reddit, podcasts, PDFs)","Add 10+ high-quality snippets from Reddit threads, podcast transcripts, analyst reports. Relevance score 7+",Urgent,Week-2,2026-02-13,6h
+"Integrate Gemini API","Set up Gemini API for agent intelligence. Get API key, create wrapper, test prompts, configure Gemini Flash",Urgent,Week-3,2026-02-20,4h
+"Build Pricing Analysis Agent","Agent for analyzing competitor pricing. Pulls knowledge snippets, analyzes pricing signals, outputs JSON insights",Urgent,Week-3,2026-02-20,8h
+"Build Product Intelligence Agent","Agent for analyzing product announcements. Categorizes announcements, compares frequency, identifies strategic signals",Urgent,Week-3,2026-02-20,8h
+"Build Review Intelligence Agent","Agent for analyzing customer sentiment. Identifies themes, calculates frequencies, compares vs competitors",Urgent,Week-3,2026-02-20,8h
+"Build knowledge injection logic","Agents pull relevant snippets based on tags. Query by tags, filter by relevance, format for prompts",High,Week-3,2026-02-20,4h
+"Test: Edit framework then Regenerate agent output","Verify framework edits in admin propagate to agent outputs",Medium,Week-3,2026-02-20,2h
+"Test: Generate insights for HighRadius vs BlackLine","Review agent outputs, validate JSON structure, verify insights relevant to HighRadius",Medium,Week-3,2026-02-20,4h
+"Build Strategy Consulting Agent","Master synthesizer agent. Pulls frameworks from DB, synthesizes all intelligence, generates threat matrix + recommendations",Urgent,Week-4,2026-02-27,10h
+"Load 5 consulting frameworks into database","Seed frameworks table: Porters Five Forces, BCG Matrix, Strategic Positioning, Crossing the Chasm, Jobs-to-be-Done",Urgent,Week-4,2026-02-27,4h
+"Build cross-signal pattern detection","Logic for identifying patterns: innovation plateau, sentiment-price disconnect, upmarket signals",High,Week-4,2026-02-27,6h
+"Build threat matrix generation","Generate threat matrix for each competitor: level, attack vector, vulnerability, evidence",High,Week-4,2026-02-27,4h
+"Build Agent Output Review feature (admin)","Preview/override agent outputs before report generation. List outputs, preview JSON, override fields, track edits",Urgent,Week-4,2026-02-27,6h
+"Test: Preview outputs then Override then Verify applied","Ensure overrides propagate to final report",Medium,Week-4,2026-02-27,2h
+"Test: Generate strategic recommendations for HighRadius","Validate threat matrix, predictions with confidence, scenario recommendations, executive brief",Medium,Week-4,2026-02-27,4h
+"Build HTML report template","Jinja2 template based on landing-page-v2.html. Sections: Executive Brief, Threat Matrix, Pricing, Product, Sentiment, Predictions, Recommendations",Urgent,Week-5,2026-03-06,10h
+"Integrate Chart.js","Pricing tier comparison charts, sentiment scores by competitor, review volume trends",Urgent,Week-5,2026-03-06,6h
+"Build report rendering pipeline","Agent outputs to HTML template with data injection. Fetch outputs, apply overrides, inject into Jinja2, render HTML",Urgent,Week-5,2026-03-06,8h
+"Add PDF export functionality","WeasyPrint integration for HTML to PDF. Preserve styling and charts, optimize for email",High,Week-5,2026-03-06,4h
+"Test: Generate full report for HighRadius vs 4 competitors","Verify all 7 sections render, charts display, no placeholder text, PDF exports correctly",Medium,Week-5,2026-03-06,4h
+"Build Customer Context Manager (admin feature)","Edit ARR, competitors, positioning, goals. View/edit customer profile, track history, preview in prompts",Urgent,Week-6,2026-03-13,6h
+"Integrate customer context into agent prompts","Dynamically inject customer context: company, ARR, target market, differentiation, goals",Urgent,Week-6,2026-03-13,4h
+"Create manual feedback survey email","Post-report email template sent 7 days after delivery. Questions on helpfulness, valuable sections, actions taken",High,Week-6,2026-03-13,2h
+"Set up prediction tracking spreadsheet","Manual spreadsheet: Prediction, Date, Confidence, Timeframe, Status, Outcome, Accuracy, Notes",Medium,Week-6,2026-03-13,1h
+"End-to-end testing (admin edits to report changes)","Test: framework edits, knowledge snippets, agent overrides, customer context all propagate to report",Urgent,Week-6,2026-03-13,6h
+"Test: Edit customer context then Regenerate report","Verify personalization applied. Edit goals, regenerate, verify recommendations reference new goals",High,Week-6,2026-03-13,2h
+"Test: Generate personalized report with customer context","Final validation. Report mentions HighRadius, AI-first positioning, bundle advantage, goals in recommendations",High,Week-6,2026-03-13,3h
+"Bug fixes (admin dashboard + report pipeline)","Address all critical bugs found in testing. Focus: usability, rendering, data pipeline, PDF export",Urgent,Week-7,2026-03-20,8h
+"Report quality review","Compare to Enterprise Financial Close sample. Check: visual design, chart styling, typography, actionable insights, no errors",Urgent,Week-7,2026-03-20,4h
+"Admin dashboard UI/UX polish","Final improvements: loading spinners, error messages, success toasts, empty states, mobile responsiveness",High,Week-7,2026-03-20,6h
+"Set up email delivery (SendGrid/Resend)","Configure email service, create template, test PDF attachment delivery",Urgent,Week-7,2026-03-20,3h
+"Generate Month 1 report for HighRadius","Final report using admin-curated frameworks + knowledge. Review quality, export PDF, send to HighRadius",Urgent,Week-7,2026-03-20,4h
+"Documentation","README with setup, admin dashboard user guide, troubleshooting, API docs",High,Week-7,2026-03-20,3h

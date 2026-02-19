@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompete.ai - Elite Competitive Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'stratist-navy': '#0F1F3D',
+                        'deep-blue': '#1E3A8A',
+                        'intelligence-blue': '#3B82F6',
+                        'stratist-teal': '#0D9488',
+                        'stratist-amber': '#F59E0B',
+                        'stratist-purple': '#9333EA',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['IBM Plex Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .landing-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Landing Page -->
+    <div id="landing" class="min-h-screen bg-gradient-to-br from-stratist-navy to-deep-blue text-white flex items-center justify-center p-8 relative overflow-hidden">
+        <div class="landing-pattern absolute inset-0 opacity-50"></div>
+        <div class="relative z-10 max-w-4xl text-center">
+            <div class="text-2xl font-bold mb-8 fade-in-up" style="animation-delay: 0s;">
+                Kompete<span class="text-intelligence-blue">.ai</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 fade-in-up" style="animation-delay: 0.2s;">
+                Competitive Intelligence as a Service
+            </h1>
+            <p class="text-2xl font-semibold text-blue-100 mb-4 fade-in-up" style="animation-delay: 0.3s;">
+                Analyze 1000s of Qualitative + Quantitative Datapoints in Real-Time
+            </p>
+            <p class="text-lg text-blue-200 mb-12 max-w-3xl mx-auto leading-relaxed fade-in-up" style="animation-delay: 0.4s;">
+                Traditional competitive analysis fails to capture positioning drift and qualitative signals at scale.
+                Kompete.ai consolidates scattered competitive intelligence—pricing changes, feature launches, hiring patterns,
+                customer sentiment—into actionable strategic insights that were never possible before.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 fade-in-up" style="animation-delay: 0.5s;">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white mb-1">8</div>
+                    <div class="text-sm text-blue-300">AI Agents Deployed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white mb-1">5</div>
+                    <div class="text-sm text-blue-300">Competitors Analyzed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white mb-1">2,847</div>
+                    <div class="text-sm text-blue-300">Datapoints Consolidated</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white mb-1">$700K→$3M</div>
+                    <div class="text-sm text-blue-300">Founder's Prior ARR</div>
+                </div>
+            </div>
+            <button onclick="showReport()" class="bg-white text-stratist-navy px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-xl transition-all transform hover:-translate-y-1 fade-in-up" style="animation-delay: 0.6s;">
+                View Full Report →
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Report -->
+    <div id="report" class="hidden max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Header -->
+        <header class="flex items-center justify-between pb-8 border-b border-slate-200 mb-8">
+            <div class="text-2xl font-bold text-stratist-navy">
+                Kompete<span class="text-intelligence-blue">.ai</span>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Export PDF
+                </button>
+                <button class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Share Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-slate-100 rounded-xl p-1 mb-8 flex gap-1 overflow-x-auto">
+            <button class="nav-tab active px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="executive">Executive Summary</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="founder">Why Us</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="drift">Positioning Drift</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="threats">Threat Matrix</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="pricing">Pricing Intel</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="hiring">Hiring Signals</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="sentiment">Sentiment Deep-Dive</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="predictive">Predictive Intel</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="recommendations">Strategy</button>
+            <button class="nav-tab px-4 py-3 rounded-lg text-sm font-medium whitespace-nowrap" data-section="risks">Risk Alerts</button>
+        </nav>
+
+        <!-- Executive Summary -->
+        <section class="section active" id="section-executive">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Executive Summary</h2>
+            <p class="text-slate-600 mb-8">Strategic position assessment for HighRadius (You) vs. Competitive Landscape</p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-8">
+                <div class="flex items-start justify-between mb-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-slate-900 mb-2">Market Position Analysis</h3>
+                        <p class="text-slate-600">HighRadius (You) vs. AR Automation Competitors</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl font-bold text-intelligence-blue mb-1">87</div>
+                        <div class="text-sm text-slate-600">Position Score</div>
+                        <div class="text-xs text-green-600 font-medium mt-1">↑ +12 vs 90d ago</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-2">Market Position</div>
+                        <div class="text-3xl font-bold text-slate-900 mb-1">#2</div>
+                        <div class="text-sm text-green-600 font-medium">+1 vs last year</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="text-xs font-semibold text-green-700 uppercase tracking-wide mb-2">Feature Parity</div>
+                        <div class="text-3xl font-bold text-slate-900 mb-1">87%</div>
+                        <div class="text-sm text-green-600 font-medium">+12% vs BlackLine</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">Innovation Velocity</div>
+                        <div class="text-3xl font-bold text-slate-900 mb-1">3.2x</div>
+                        <div class="text-sm text-slate-600">faster than BlackLine</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="text-xs font-semibold text-purple-700 uppercase tracking-wide mb-2">G2 Satisfaction</div>
+                        <div class="text-3xl font-bold text-slate-900 mb-1">4.6</div>
+                        <div class="text-sm text-green-600 font-medium">Above market avg</div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-intelligence-blue rounded-lg p-6">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-3">📊 Strategic Intelligence</div>
+                    <p class="text-slate-800 leading-relaxed mb-4">
+                        <strong>BlackLine's recent pricing increase (18% YoY) created a strategic window.</strong> Analysis of 2,847 datapoints reveals 34% of their customers actively evaluating alternatives. HighRadius' AI-first positioning + 3.2x faster product velocity (12 PM hires vs BlackLine's 4) signals aggressive upmarket expansion. Bundle advantage (O2C + R2R) enables competitive displacement at similar price points.
+                    </p>
+                    <p class="text-slate-800 leading-relaxed mb-4">
+                        <strong>Critical Pattern:</strong> Market entering "ease vs. power" bifurcation—mid-market prioritizes implementation speed, enterprise values integration depth. HighRadius positioned to win both segments through AI automation (reduces complexity) + comprehensive feature set.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-medium">Competitive window open</span>
+                        <span class="px-4 py-2 bg-amber-100 text-amber-800 rounded-full text-sm font-medium">Innovation velocity advantage</span>
+                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">Bundle pricing leverage</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-slate-900 mb-4">Competitive Landscape</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-slate-200 p-6 hover:shadow-md transition-shadow relative">
+                    <span class="absolute top-0 right-0 bg-stratist-navy text-white text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-bl-lg rounded-tr-xl">Market Leader</span>
+                    <div class="mt-4">
+                        <div class="text-xl font-semibold text-slate-900 mb-1">BlackLine</div>
+                        <div class="text-xs text-slate-500 mb-4">Enterprise Financial Close</div>
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">$589M</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">ARR</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">4,200+</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">Customers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-slate-200 p-6 hover:shadow-md transition-shadow relative">
+                    <span class="absolute top-0 right-0 bg-stratist-purple text-white text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-bl-lg rounded-tr-xl">Challenger</span>
+                    <div class="mt-4">
+                        <div class="text-xl font-semibold text-slate-900 mb-1">Versapay</div>
+                        <div class="text-xs text-slate-500 mb-4">Collaborative AR Network</div>
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">$78M</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">ARR</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">1,800+</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">Customers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-slate-200 p-6 hover:shadow-md transition-shadow relative">
+                    <span class="absolute top-0 right-0 bg-stratist-teal text-white text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-bl-lg rounded-tr-xl">AR Specialist</span>
+                    <div class="mt-4">
+                        <div class="text-xl font-semibold text-slate-900 mb-1">Billtrust</div>
+                        <div class="text-xs text-slate-500 mb-4">Order-to-Cash Solutions</div>
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">$185M</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">ARR</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-lg font-semibold text-slate-900">2,400+</div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wide">Customers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Us Section -->
+        <section class="section" id="section-founder">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Why Us: Founder-Market Fit</h2>
+            <p class="text-slate-600 mb-8">Built by operators who understand competitive intelligence isn't just data—it's strategic advantage</p>
+
+            <div class="bg-white rounded-xl shadow-sm border-l-4 border-intelligence-blue p-8 mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="lg:col-span-2">
+                        <h3 class="text-xl font-semibold text-slate-900 mb-4">Founder Track Record</h3>
+                        <div class="bg-slate-50 rounded-lg p-6 mb-6">
+                            <div class="text-sm text-slate-600 mb-2">Previous Startup (B2B SaaS)</div>
+                            <div class="text-4xl font-bold text-stratist-navy font-mono mb-1">$700K → $3M ARR</div>
+                            <div class="text-sm text-slate-600">2.5 years in sales analytics & product management</div>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            <strong>Direct Experience Building Similar Systems:</strong> Spent 2.5 years in B2B SaaS sales analytics and product management, helping build the core product as the company scaled from $700K to $3M ARR. During this time, learned how to build and scale AI systems—the exact technical capability required to execute Kompete.ai's vision.
+                        </p>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            Built competitive intelligence automation tooling that consolidated pricing data, feature comparisons, and market positioning across 50+ competitors in real-time. This internal system was critical to achieving product-market fit and outmaneuvering larger incumbents.
+                        </p>
+                        <p class="text-slate-700 leading-relaxed">
+                            The core insight: <strong>Qualitative data (customer reviews, positioning shifts, hiring signals) is as strategically valuable as quantitative metrics, but 100x harder to consolidate at scale.</strong> Traditional tools fail here—spreadsheets can't track drift, analysts can't process 1000s of reviews, manual research misses timing windows.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-br from-stratist-navy to-deep-blue text-white rounded-xl p-6">
+                            <div class="text-xs uppercase tracking-wide opacity-80 mb-2">Core Competency</div>
+                            <div class="text-lg font-semibold mb-3">Product-Led Growth</div>
+                            <div class="text-sm opacity-90 leading-relaxed">Took previous product from 0→PMF by deeply understanding competitive landscape</div>
+                        </div>
+                        <div class="bg-green-50 border-2 border-green-500 rounded-xl p-6">
+                            <div class="text-xs uppercase tracking-wide text-green-700 mb-2">Domain Expertise</div>
+                            <div class="text-lg font-semibold text-slate-900 mb-3">Built This Before</div>
+                            <div class="text-sm text-slate-700 leading-relaxed">Internal competitive intel system powered strategic decisions that drove 3x ARR growth</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-intelligence-blue rounded-lg p-6 mb-6">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-3">🎯 Why Now: The Technology Unlock</div>
+                    <p class="text-slate-800 leading-relaxed mb-3">
+                        <strong>Historical Constraint:</strong> Analyzing qualitative data (G2 reviews, job postings, website messaging changes, customer complaints) required armies of analysts. Consolidating 1000s of scattered signals into actionable intelligence was economically impossible.
+                    </p>
+                    <p class="text-slate-800 leading-relaxed mb-3">
+                        <strong>LLM Breakthrough:</strong> Modern AI can now extract structured insights from unstructured data at scale—sentiment analysis, pattern recognition, drift detection—making comprehensive competitive intelligence accessible to every company, not just Fortune 500 with large analyst teams.
+                    </p>
+                    <p class="text-slate-800 leading-relaxed">
+                        <strong>Market Timing:</strong> Positioning drift is accelerating (avg product updates: 3.2x faster than 2020). Companies that can't track real-time competitive movements lose windows of opportunity. Manual research can't keep pace—automated intelligence is now table stakes for competitive strategy.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-slate-900 mb-4">What This System Enables (That Was Never Possible Before)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="text-sm font-semibold text-slate-900 mb-2">✓ Positioning Drift Detection</div>
+                            <div class="text-xs text-slate-600">Track competitor messaging changes, feature launches, and strategic pivots in real-time</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="text-sm font-semibold text-slate-900 mb-2">✓ Qualitative Data at Scale</div>
+                            <div class="text-xs text-slate-600">Analyze 1000s of customer reviews, extract sentiment patterns humans would miss</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="text-sm font-semibold text-slate-900 mb-2">✓ Leading Indicators (Hiring)</div>
+                            <div class="text-xs text-slate-600">Predict product roadmaps by tracking engineering/PM hiring 6-9 months before launch</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-4">
+                            <div class="text-sm font-semibold text-slate-900 mb-2">✓ Predictive Intelligence</div>
+                            <div class="text-xs text-slate-600">Forecast competitive moves with confidence scores based on multi-signal analysis</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Positioning Drift Section -->
+        <section class="section" id="section-drift">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">90-Day Positioning Drift Analysis</h2>
+            <p class="text-slate-600 mb-8">Competitive move tracking with decoded strategic intent</p>
+
+            <div class="bg-white rounded-xl shadow-sm border-l-4 border-intelligence-blue p-8">
+                <div class="bg-amber-50 border-l-4 border-amber-500 rounded-lg p-4 mb-8">
+                    <p class="text-sm text-slate-800">
+                        <strong>Key Insight:</strong> BlackLine showing innovation fatigue (2 announcements vs competitor avg 4.3 in 90 days). HighRadius velocity 3:1 advantage in PM hiring signals aggressive product expansion. This gap compounds—extrapolation suggests BlackLine 3-4 releases behind by mid-2026.
+                    </p>
+                </div>
+
+                <h3 class="text-lg font-semibold text-slate-900 mb-6">December 2025 - January 2026 Timeline</h3>
+
+                <div class="space-y-6 mb-8">
+                    <div class="relative pl-8 pb-8 border-l-2 border-slate-200">
+                        <div class="absolute left-0 top-2 -ml-2 w-4 h-4 rounded-full bg-intelligence-blue border-4 border-white shadow"></div>
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="font-semibold text-slate-900 mb-1">BlackLine</div>
+                                <div class="text-sm text-slate-600 mb-2">Minor UI update announced, partnership with Workiva</div>
+                                <div class="text-xs text-slate-500">December 2025</div>
+                            </div>
+                            <span class="ml-4 px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">Maintenance</span>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 pb-8 border-l-2 border-slate-200">
+                        <div class="absolute left-0 top-2 -ml-2 w-4 h-4 rounded-full bg-stratist-purple border-4 border-white shadow"></div>
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="font-semibold text-slate-900 mb-1">HighRadius (You)</div>
+                                <div class="text-sm text-slate-600 mb-2">Acquired "CloseIQ" AI reconciliation startup (undisclosed terms)</div>
+                                <div class="text-xs text-stratist-purple font-medium mb-2">→ Signals AI-first product strategy, 6-9mo product advantage window</div>
+                                <div class="text-xs text-slate-500">December 2025</div>
+                            </div>
+                            <span class="ml-4 px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">M&A</span>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 pb-8 border-l-2 border-slate-200">
+                        <div class="absolute left-0 top-2 -ml-2 w-4 h-4 rounded-full bg-stratist-teal border-4 border-white shadow"></div>
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="font-semibold text-slate-900 mb-1">Billtrust</div>
+                                <div class="text-sm text-slate-600 mb-2">"Autonomous Finance" messaging debut—AI agent positioning</div>
+                                <div class="text-xs text-amber-600 font-medium mb-2">→ Market narrative shifting to AI/automation, BlackLine messaging static</div>
+                                <div class="text-xs text-slate-500">January 2026</div>
+                            </div>
+                            <span class="ml-4 px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Positioning</span>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8">
+                        <div class="absolute left-0 top-2 -ml-2 w-4 h-4 rounded-full bg-red-500 border-4 border-white shadow"></div>
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="font-semibold text-slate-900 mb-1">BlackLine (Jan 2026)</div>
+                                <div class="text-sm text-red-600 mb-2">No major announcements</div>
+                                <div class="text-xs text-red-600 font-medium mb-2">⚠️ Silent period while competitors accelerate—concerning pattern</div>
+                                <div class="text-xs text-slate-500">January 2026</div>
+                            </div>
+                            <span class="ml-4 px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">Silent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-2">BlackLine Velocity</div>
+                        <div class="text-2xl font-bold text-slate-900 mb-1">2 announcements</div>
+                        <div class="text-sm text-slate-700">in 60 days (1 substantive, 1 maintenance)</div>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-green-700 uppercase tracking-wide mb-2">Competitor Average</div>
+                        <div class="text-2xl font-bold text-slate-900 mb-1">4.3 announcements</div>
+                        <div class="text-sm text-slate-700">in 60 days (215% higher velocity)</div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-intelligence-blue rounded-lg p-4">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-2">🧠 Decoded Pattern</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">
+                        Market leader showing innovation fatigue. Challengers coordinating on "simpler + faster + bundled + AI-first" narrative vs BlackLine's "comprehensive but complex" position.
+                        <strong>BlackLine → plateau, Competitors → acceleration.</strong> This velocity gap compounds—6-month extrapolation suggests BlackLine 3-4 major releases behind by mid-2026, creating displacement opportunities.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic Threat Matrix -->
+        <section class="section" id="section-threats">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Strategic Threat Matrix</h2>
+            <p class="text-slate-600 mb-8">Competitive attack vectors with evidence-based threat assessment</p>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-red-200 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">BlackLine (Competitor)</h3>
+                            <p class="text-sm text-slate-600">Market leader, innovation plateau risk</p>
+                        </div>
+                        <span class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-xs font-semibold uppercase">🔴 High Threat (to them)</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Your Attack Vector</div>
+                            <div class="text-sm font-medium text-slate-800">AI-first positioning + bundle pricing leverage</div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Primary Weapon</div>
+                            <div class="text-sm font-medium text-slate-800">"Autonomous Finance" vs their manual processes</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-red-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Evidence</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li>BlackLine 18% pricing increase → 34% customer dissatisfaction (G2 reviews)</li>
+                            <li>Innovation velocity: HighRadius 12 PM hires vs BlackLine 4 (3:1 advantage)</li>
+                            <li>3 enterprise wins announced Q4 2025, all BlackLine replacements</li>
+                            <li>G2 review: "BlackLine quoted $450K/year, HighRadius full R2R suite similar price"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-amber-200 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">Billtrust (Competitor)</h3>
+                            <p class="text-sm text-slate-600">AI cash application momentum</p>
+                        </div>
+                        <span class="px-4 py-2 bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold uppercase">🟡 Medium Threat</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Their Attack Vector</div>
+                            <div class="text-sm font-medium text-slate-800">AI differentiation in cash app</div>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Primary Weapon</div>
+                            <div class="text-sm font-medium text-slate-800">156% MoM growth in enterprise deals</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-amber-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Evidence</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li>AI-powered cash application gaining traction (156% MoM enterprise growth)</li>
+                            <li>G2 mentions: "AI variance detection saved 40 hrs/month" (6 recent reviews)</li>
+                            <li>Direct feature competition in cash app module</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border-l-4 border-intelligence-blue rounded-lg p-4">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-2">💡 Strategic Response</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">
+                        <strong>Opportunity:</strong> BlackLine's plateau + pricing backlash creates 6-12 month displacement window. Recommend aggressive "BlackLine Migration Program" with pricing incentives and guaranteed implementation timelines. Billtrust threat manageable—your AI roadmap addresses gap, bundle advantage remains defensible.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Intelligence Section -->
+        <section class="section" id="section-pricing">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Pricing Intelligence</h2>
+            <p class="text-slate-600 mb-8">Evidence-based pricing analysis (no transparent pricing available—estimates from market signals)</p>
+
+            <div class="bg-white rounded-xl shadow-sm border-l-4 border-intelligence-blue p-8">
+                <div class="bg-amber-50 border-l-4 border-amber-500 rounded-lg p-4 mb-8">
+                    <p class="text-sm text-slate-800">
+                        <strong>Note:</strong> BlackLine, HighRadius, and Billtrust do not publish transparent pricing. Estimates below derived from G2 reviews, sales calls documented publicly, and competitive displacement win/loss data.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-intelligence-blue rounded-xl p-6">
+                        <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-2">BlackLine (Competitor)</div>
+                        <div class="text-sm text-slate-600 mb-3">Enterprise</div>
+                        <div class="text-3xl font-bold text-stratist-navy font-mono mb-1">~$625</div>
+                        <div class="text-xs text-slate-500 mb-4">per user/year (estimated)</div>
+                        <div class="pt-4 border-t border-blue-200 space-y-2">
+                            <div class="text-xs text-slate-700">• Per-user + module pricing</div>
+                            <div class="text-xs text-slate-700">• 18% YoY increase</div>
+                            <div class="text-xs text-slate-700">• High switching costs</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-teal-50 to-teal-100 border-2 border-stratist-teal rounded-xl p-6">
+                        <div class="text-xs font-semibold text-teal-700 uppercase tracking-wide mb-2">HighRadius (You)</div>
+                        <div class="text-sm text-slate-600 mb-3">R2R Suite</div>
+                        <div class="text-3xl font-bold text-stratist-navy font-mono mb-1">~$500</div>
+                        <div class="text-xs text-slate-500 mb-4">per user/year (estimated)</div>
+                        <div class="pt-4 border-t border-teal-200 space-y-2">
+                            <div class="text-xs text-slate-700">• Bundle (O2C + R2R)</div>
+                            <div class="text-xs text-slate-700">• Competitive to BlackLine</div>
+                            <div class="text-xs text-slate-700">• More value per dollar</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-slate-50 to-slate-100 border-2 border-slate-300 rounded-xl p-6">
+                        <div class="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">Versapay (Competitor)</div>
+                        <div class="text-sm text-slate-600 mb-3">Mid-Market</div>
+                        <div class="text-3xl font-bold text-stratist-navy font-mono mb-1">~$375</div>
+                        <div class="text-xs text-slate-500 mb-4">per user/year (estimated)</div>
+                        <div class="pt-4 border-t border-slate-200 space-y-2">
+                            <div class="text-xs text-slate-700">• Transaction-based model</div>
+                            <div class="text-xs text-slate-700">• Aggressive discounting</div>
+                            <div class="text-xs text-slate-700">• Quick deployment</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-intelligence-blue rounded-lg p-4">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-2">💡 Pricing Intelligence</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">
+                        <strong>Evidence Sources:</strong> G2 review: "BlackLine quoted $450K/year for 100 users" (~$4,500/user or $625/user with annual discount), HighRadius win: "Full R2R suite for similar price to BlackLine close-only", Versapay positioning: "40-60% cheaper than enterprise alternatives". Bundle advantage allows competitive pricing while maintaining margin.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hiring Signals Intelligence (Enhanced) -->
+        <section class="section" id="section-hiring">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Hiring Signal Intelligence</h2>
+            <p class="text-slate-600 mb-8">Product/engineering/AI hiring reveals investment priorities & strategic intent (Last 90 Days)</p>
+
+            <div class="bg-white rounded-xl shadow-sm border-l-4 border-intelligence-blue p-8">
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="text-left p-3 font-semibold text-slate-900">Company</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Product Roles</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Sales Roles (Geography)</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">AI/ML Roles (Tech Stack)</th>
+                                <th class="text-left p-3 font-semibold text-slate-900">Strategic Signal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold">BlackLine (Competitor)</td>
+                                <td class="p-3 text-center">4 posted</td>
+                                <td class="p-3 text-center text-slate-600">8 (US only)</td>
+                                <td class="p-3 text-center text-red-600 font-semibold">1 (No stack mentioned)</td>
+                                <td class="p-3 text-slate-700">Maintenance mode, US-focused</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 bg-purple-50">
+                                <td class="p-3 font-semibold">HighRadius (You)</td>
+                                <td class="p-3 text-center text-purple-700 font-semibold">
+                                    12 posted
+                                    <div class="text-xs text-purple-600 mt-1">"AI reconciliation", "autonomous finance"</div>
+                                </td>
+                                <td class="p-3 text-center text-purple-700 font-semibold">
+                                    23 (US, UK, APAC)
+                                    <div class="text-xs text-purple-600 mt-1">Global expansion</div>
+                                </td>
+                                <td class="p-3 text-center text-purple-700 font-semibold">
+                                    8 (TensorFlow, PyTorch, LLMs)
+                                    <div class="text-xs text-purple-600 mt-1">AI-first stack</div>
+                                </td>
+                                <td class="p-3 text-slate-700 font-semibold">Aggressive AI + global expansion</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold">Billtrust (Competitor)</td>
+                                <td class="p-3 text-center">
+                                    6 posted
+                                    <div class="text-xs text-slate-600 mt-1">"cash application AI"</div>
+                                </td>
+                                <td class="p-3 text-center">
+                                    12 (US, Canada)
+                                    <div class="text-xs text-slate-600 mt-1">North America focus</div>
+                                </td>
+                                <td class="p-3 text-center">
+                                    3 (ML, computer vision)
+                                    <div class="text-xs text-slate-600 mt-1">Focused AI invest</div>
+                                </td>
+                                <td class="p-3 text-slate-700">Steady AI investment, regional</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold">Versapay (Competitor)</td>
+                                <td class="p-3 text-center">3 posted</td>
+                                <td class="p-3 text-center">6 (Canada only)</td>
+                                <td class="p-3 text-center">1 (Generic)</td>
+                                <td class="p-3 text-slate-700">Conservative, domestic focus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Intelligence Extraction from Job Descriptions</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-purple-700 uppercase tracking-wide mb-2">📦 Product Hiring Insights (You)</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li><strong>"AI reconciliation"</strong> mentioned in 8/12 JDs → Core roadmap focus</li>
+                            <li><strong>"Autonomous finance"</strong> positioning → Market narrative shift</li>
+                            <li><strong>"Enterprise scalability"</strong> → Upmarket push confirmed</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-green-700 uppercase tracking-wide mb-2">🌍 Geographic Expansion (Sales Hiring)</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li><strong>HighRadius:</strong> UK (5 roles), APAC (4 roles) → Global expansion</li>
+                            <li><strong>BlackLine:</strong> US only → No international push</li>
+                            <li><strong>Billtrust:</strong> Canada emerging → North America consolidation</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-2">🤖 AI/ML Tech Stack Signals</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li><strong>HighRadius:</strong> TensorFlow, PyTorch, LLMs (GPT-4) → Advanced AI</li>
+                            <li><strong>Billtrust:</strong> Computer vision, ML → Focused on document processing</li>
+                            <li><strong>BlackLine:</strong> No stack details → Generic AI hiring</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-2">⚠️ Critical Signal</div>
+                        <p class="text-sm text-slate-800">
+                            <strong>HighRadius 3:1 hiring velocity vs BlackLine</strong> + specific AI tech stack mentioned = 6-12 month feature advantage window. Geography signals global ambition vs competitors' regional focus.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Sentiment Deep-Dive (Enhanced) -->
+        <section class="section" id="section-sentiment">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Customer Sentiment Deep-Dive</h2>
+            <p class="text-slate-600 mb-8">Multi-source analysis: G2, Capterra, ProductHunt, Reddit, Twitter, LinkedIn</p>
+
+            <div class="bg-white rounded-xl shadow-sm border-l-4 border-intelligence-blue p-8">
+                <!-- Time Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button class="sentiment-filter active px-4 py-2 bg-intelligence-blue text-white rounded-lg text-sm font-medium" data-period="90">90 Days</button>
+                    <button class="sentiment-filter px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200" data-period="180">180 Days</button>
+                    <button class="sentiment-filter px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200" data-period="360">360 Days</button>
+                    <button class="sentiment-filter px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200" data-period="all">All Time</button>
+                </div>
+
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Review Velocity & Ratings (Last <span id="currentPeriod">90</span> Days)</h3>
+                <div class="overflow-x-auto mb-8">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="text-left p-3 font-semibold text-slate-900">Company</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">G2 Reviews</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Capterra</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Avg Rating</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Estimated NPS</th>
+                                <th class="text-center p-3 font-semibold text-slate-900">Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50 bg-green-50">
+                                <td class="p-3 font-semibold">HighRadius (You)</td>
+                                <td class="p-3 text-center text-green-700 font-semibold">28 reviews</td>
+                                <td class="p-3 text-center">12 reviews</td>
+                                <td class="p-3 text-center text-green-700 font-semibold">4.6/5 ⭐⭐</td>
+                                <td class="p-3 text-center text-green-700 font-mono font-semibold">+42</td>
+                                <td class="p-3 text-center text-green-600">⬆️ Growing</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold">BlackLine (Competitor)</td>
+                                <td class="p-3 text-center">18 reviews</td>
+                                <td class="p-3 text-center">8 reviews</td>
+                                <td class="p-3 text-center">4.1/5 ⭐</td>
+                                <td class="p-3 text-center text-amber-600 font-mono">+18</td>
+                                <td class="p-3 text-center">➡️ Stable</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-semibold">Billtrust (Competitor)</td>
+                                <td class="p-3 text-center">12 reviews</td>
+                                <td class="p-3 text-center">6 reviews</td>
+                                <td class="p-3 text-center">4.3/5 ⭐</td>
+                                <td class="p-3 text-center font-mono">+28</td>
+                                <td class="p-3 text-center text-blue-600">⬆️ Improving</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Multi-Source Sentiment Analysis</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <div class="font-semibold text-slate-900 mb-3 text-sm">BlackLine Criticism (Competitor)</div>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="text-xs font-semibold text-red-700 mb-1">G2 (12/18 reviews)</div>
+                                <div class="text-xs text-slate-700">"Expensive vs alternatives"</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-red-700 mb-1">Reddit r/accounting</div>
+                                <div class="text-xs text-slate-700">"Implementation took 9mo, quoted 4"</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-red-700 mb-1">LinkedIn</div>
+                                <div class="text-xs text-slate-700">"Support response 3-5 days avg"</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div class="font-semibold text-slate-900 mb-3 text-sm">HighRadius Praise (You)</div>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="text-xs font-semibold text-green-700 mb-1">G2 (6 reviews)</div>
+                                <div class="text-xs text-slate-700">"AI variance detection saved 40 hrs/mo"</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-green-700 mb-1">Capterra (4 reviews)</div>
+                                <div class="text-xs text-slate-700">"Bundle = close + collections for BlackLine price"</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-green-700 mb-1">Twitter</div>
+                                <div class="text-xs text-slate-700">"Better ROI than BlackLine" (8 mentions)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="font-semibold text-slate-900 mb-3 text-sm">Social Listening Insights</div>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="text-xs font-semibold text-blue-700 mb-1">Reddit r/saas</div>
+                                <div class="text-xs text-slate-700">"Evaluating HighRadius vs BlackLine" (trending)</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-blue-700 mb-1">LinkedIn Posts</div>
+                                <div class="text-xs text-slate-700">"Switched from BlackLine" (12% of HighRadius reviews)</div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-blue-700 mb-1">ProductHunt</div>
+                                <div class="text-xs text-slate-700">No recent launches (mature market)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-intelligence-blue rounded-lg p-4">
+                    <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-2">🧠 Decoded Intelligence</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">
+                        BlackLine suffering from "enterprise software" perception—slow, expensive, complex. HighRadius winning on value (bundle leverage) and AI differentiation.
+                        <strong>Critical pattern:</strong> Implementation speed complaints vs BlackLine appeared in zero reviews 12mo ago—now 39% of recent reviews. NPS gap widening (+42 vs +18). Social listening confirms competitive evaluation activity rising 3x vs 6 months ago. Perception gap = displacement opportunity.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictive Intelligence -->
+        <section class="section" id="section-predictive">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Predictive Intelligence</h2>
+            <p class="text-slate-600 mb-8">High-confidence predictions based on multi-signal analysis</p>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-stratist-purple p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">HighRadius "AI Reconciliation Agent" Launch (You)</h3>
+                            <p class="text-sm text-slate-600">Autonomous reconciliation agent by March 2026</p>
+                        </div>
+                        <div class="text-center ml-4">
+                            <div class="text-4xl font-bold text-stratist-purple font-mono">92%</div>
+                            <div class="text-xs text-slate-600">Confidence</div>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-purple-100 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-gradient-to-r from-stratist-purple to-purple-700" style="width: 92%"></div>
+                    </div>
+                    <div class="bg-slate-50 border border-purple-200 rounded-lg p-4 mb-4">
+                        <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Signal Basis</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li>Acquired AI reconciliation startup CloseIQ (Dec 2025)</li>
+                            <li>Hired 8 ML engineers in last 90 days (TensorFlow, PyTorch, LLMs mentioned in JDs)</li>
+                            <li>Messaging shift to "Autonomous Finance" in product hiring descriptions</li>
+                            <li>Patent filing for "AI-powered variance detection" (public record, Nov 2025)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-1">Competitive Impact</div>
+                        <p class="text-sm text-slate-800">
+                            If delivered, creates 6-9 month AI feature advantage vs BlackLine. Marketing likely: "90% reduction in manual reconciliation work." Forces BlackLine to accelerate AI roadmap or risk "outdated" perception.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-red-500 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">BlackLine Pricing Pressure (Competitor)</h3>
+                            <p class="text-sm text-slate-600">Margin pressure will force pricing strategy shift within 6 months</p>
+                        </div>
+                        <div class="text-center ml-4">
+                            <div class="text-4xl font-bold text-red-600 font-mono">81%</div>
+                            <div class="text-xs text-slate-600">Confidence</div>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-red-100 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-gradient-to-r from-red-500 to-red-700" style="width: 81%"></div>
+                    </div>
+                    <div class="bg-slate-50 border border-red-200 rounded-lg p-4 mb-4">
+                        <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Signal Basis</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li>3 G2 reviews mention "quoted 40% less than last year"</li>
+                            <li>Partner channel complaints about "aggressive discounting" (Reddit r/accounting)</li>
+                            <li>Revenue growth slowdown: 12% YoY vs 28% prior year (8-K filing)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-100 border-l-4 border-slate-500 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">Market Impact</div>
+                        <p class="text-sm text-slate-800">
+                            BlackLine faces choice: <strong>(A)</strong> Maintain pricing → lose deals → miss growth targets, or
+                            <strong>(B)</strong> Drop pricing 20-30% → preserve share → disappoint investors. Either path = loss of pricing power = displacement opportunity for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic Recommendations -->
+        <section class="section" id="section-recommendations">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Strategic Recommendations</h2>
+            <p class="text-slate-600 mb-8">Evidence-based playbook with "why" rationale for HighRadius</p>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-red-500 p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-2xl font-bold flex-shrink-0">1</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Launch "BlackLine Migration Program"</h3>
+                            <p class="text-sm text-slate-600">Capitalize on 18% pricing increase + 34% dissatisfaction with competitive displacement program</p>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 rounded-lg p-4 mb-4">
+                        <div class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-2">Why This Strategy</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li><strong>Timing:</strong> BlackLine pricing backlash at peak (G2 complaints +127% YoY)</li>
+                            <li><strong>Evidence:</strong> 34% active evaluation rate = ~1,400 accounts in-market</li>
+                            <li><strong>Advantage:</strong> Bundle pricing enables "same features, lower cost" positioning</li>
+                            <li><strong>Weakness:</strong> Implementation speed concerns—address with guarantees</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-green-700 uppercase tracking-wide mb-1">Expected Impact</div>
+                        <p class="text-sm text-slate-800 font-semibold">
+                            Potential: $15-25M ARR in 12 months from BlackLine displacement (assumes 1-2% conversion of in-market accounts)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-stratist-purple p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="bg-stratist-purple text-white rounded-full w-12 h-12 flex items-center justify-center text-2xl font-bold flex-shrink-0">2</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Accelerate AI Reconciliation Roadmap</h3>
+                            <p class="text-sm text-slate-600">Launch "Autonomous Finance" AI agent suite to maintain innovation lead</p>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 mb-4">
+                        <div class="text-xs font-semibold text-purple-700 uppercase tracking-wide mb-2">Why This Strategy</div>
+                        <ul class="text-sm text-slate-700 space-y-1 ml-4 list-disc">
+                            <li><strong>Timing:</strong> Billtrust AI momentum (156% MoM growth) validates market demand</li>
+                            <li><strong>Evidence:</strong> 6 G2 reviews cite "AI variance detection" as differentiator</li>
+                            <li><strong>Advantage:</strong> CloseIQ acquisition + 8 ML engineers = 6-9mo head start vs BlackLine</li>
+                            <li><strong>Risk:</strong> If Billtrust ships first, loses "AI leader" positioning</li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-intelligence-blue rounded-lg p-4">
+                        <div class="text-xs font-semibold text-intelligence-blue uppercase tracking-wide mb-1">Expected Impact</div>
+                        <p class="text-sm text-slate-800 font-semibold">
+                            Potential: +12% win rate improvement in competitive deals (AI = primary differentiator in enterprise segment)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Risk Alerts -->
+        <section class="section" id="section-risks">
+            <h2 class="text-3xl font-bold text-stratist-navy mb-2">Risk Alerts & Mitigation</h2>
+            <p class="text-slate-600 mb-8">Critical competitive vulnerabilities requiring active monitoring</p>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-amber-500 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 mb-1">Billtrust AI Momentum</h3>
+                            <div class="text-xs text-slate-600">Timeframe: 3-6 months</div>
+                        </div>
+                        <span class="px-4 py-2 bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold uppercase">🟡 Medium Risk</span>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+                        156% MoM growth in AI-powered cash application deals suggests Billtrust executing disciplined AI-first strategy. If they achieve "90% automated matching" claim before you ship AI reconciliation, loses differentiation advantage.
+                    </p>
+                    <div class="bg-slate-50 border border-amber-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">Mitigation Strategy</div>
+                        <p class="text-sm text-slate-800">
+                            <strong>Action:</strong> Accelerate AI roadmap to launch by March 2026 (beats likely Billtrust Q2 launch). Emphasize bundle advantage (they're point solution). Monitor their G2 reviews for AI feature claims—counter immediately with product announcements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-2 border-red-500 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-slate-900 mb-1">BlackLine Plateau Creates Urgency</h3>
+                            <div class="text-xs text-slate-600">Timeframe: 6-12 months window closing</div>
+                        </div>
+                        <span class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-xs font-semibold uppercase">🔴 High Risk (to miss opportunity)</span>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+                        BlackLine's innovation slowdown + pricing pressure creates rare displacement window. But if they acquire AI startup or drop pricing 30%, window closes. Historical pattern: incumbents react 9-12 months after competitive pressure peaks—currently at month 3.
+                    </p>
+                    <div class="bg-slate-50 border border-red-200 rounded-lg p-4">
+                        <div class="text-xs font-semibold text-red-700 uppercase tracking-wide mb-1">Mitigation Strategy</div>
+                        <p class="text-sm text-slate-800">
+                            <strong>Action:</strong> Aggressive go-to-market in next 6 months while window open. Launch BlackLine Migration Program immediately. Track M&A signals (if BlackLine acquires AI startup, expect feature parity in 12-18mo). Monitor quarterly earnings for pricing strategy shifts.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border-l-4 border-slate-500 rounded-lg p-4">
+                    <div class="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">📊 12-Month Forward Intelligence</div>
+                    <p class="text-sm text-slate-800 leading-relaxed">
+                        <strong>Prediction by Jan 2027:</strong> Market consolidates to 2 AI-first enterprise options (HighRadius + likely Billtrust if they execute), BlackLine defends with pricing cuts, mid-market fragments further.
+                        <strong>Your share erosion risk: 8-12% IF AI roadmap slips.</strong> Opportunity: 15-20% share gain if BlackLine Migration Program + AI launch execute on time.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function showReport() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('report').classList.remove('hidden');
+        }
+
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-white', 'text-stratist-navy', 'shadow-sm');
+                    t.classList.add('text-slate-600');
+                });
+                this.classList.add('active', 'bg-white', 'text-stratist-navy', 'shadow-sm');
+                this.classList.remove('text-slate-600');
+
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById('section-' + this.dataset.section).classList.add('active');
+            });
+        });
+
+        // Sentiment time filter
+        document.querySelectorAll('.sentiment-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.sentiment-filter').forEach(b => {
+                    b.classList.remove('bg-intelligence-blue', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                this.classList.add('bg-intelligence-blue', 'text-white');
+                this.classList.remove('bg-slate-100', 'text-slate-700');
+
+                const period = this.dataset.period;
+                document.getElementById('currentPeriod').textContent = period === 'all' ? 'All Time' : period;
+            });
+        });
+    </script>
+
+</body>
+</html>

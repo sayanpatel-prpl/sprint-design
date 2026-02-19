@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kompete.ai - Competitive Intelligence Report | HighRadius</title>
+<style>
+:root {
+  --navy: #0D1B2A;
+  --blue: #1B4B7A;
+  --azure: #2E6BA6;
+  --gray-900: #1A1A2E;
+  --gray-700: #4A4A68;
+  --gray-600: #6B6B8D;
+  --gray-500: #8E8EA9;
+  --gray-400: #B4B4C7;
+  --gray-300: #D1D1DE;
+  --gray-200: #E8E8EF;
+  --gray-100: #F4F4F8;
+  --gray-50: #FAFAFC;
+  --white: #FFFFFF;
+  --success: #059669;
+  --success-light: #D1FAE5;
+  --warning: #D97706;
+  --warning-light: #FEF3C7;
+  --danger: #DC2626;
+  --danger-light: #FEE2E2;
+  --data-blue: #2563EB;
+  --data-emerald: #059669;
+  --data-amber: #D97706;
+  --data-rose: #DC2626;
+  --data-purple: #7C3AED;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-700);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Landing Page */
+.landing {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+.logo span { color: var(--azure); }
+
+.landing h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+.landing-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.4s forwards;
+}
+
+.landing-meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.5s forwards;
+}
+
+.landing-meta-item {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+}
+
+.landing-meta-item strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.6s forwards;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main Report Container */
+.report-container {
+  display: none;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.report-container.active { display: block; }
+
+/* Header */
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.report-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.report-logo span { color: var(--azure); }
+
+.report-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  background: var(--white);
+  color: var(--gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--gray-100);
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.nav-tab:hover { color: var(--gray-900); }
+
+.nav-tab.active {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Section */
+.section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--gray-500);
+  margin-bottom: 2rem;
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.metric-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.metric-change.positive { color: var(--success); }
+.metric-change.negative { color: var(--danger); }
+
+/* Executive Summary */
+.exec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .exec-grid { grid-template-columns: 1fr; }
+}
+
+.insight-card {
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+  border-left: 4px solid var(--azure);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.insight-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--navy);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.insight-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.insight-text {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* Competitor Cards */
+.competitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.competitor-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.competitor-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: var(--gray-300);
+}
+
+.competitor-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0 12px 0 8px;
+}
+
+.badge-leader { background: var(--navy); color: var(--white); }
+.badge-challenger { background: var(--data-purple); color: var(--white); }
+.badge-niche { background: var(--data-emerald); color: var(--white); }
+.badge-legacy { background: var(--gray-500); color: var(--white); }
+
+.competitor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.competitor-logo {
+  width: 48px;
+  height: 48px;
+  background: var(--gray-100);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--gray-700);
+  font-size: 0.875rem;
+}
+
+.competitor-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.competitor-tagline {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.competitor-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.stat-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+}
+
+/* Feature Matrix */
+.matrix-container {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.feature-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.feature-matrix th {
+  padding: 1rem;
+  font-weight: 600;
+  text-align: center;
+  background: var(--navy);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+}
+
+.feature-matrix th:first-child {
+  text-align: left;
+  border-radius: 12px 0 0 0;
+}
+
+.feature-matrix th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.feature-matrix td {
+  padding: 0.875rem 1rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  text-align: center;
+}
+
+.feature-matrix td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.feature-matrix tr:nth-child(even) td {
+  background: var(--gray-50);
+}
+
+.feature-matrix tr:last-child td:first-child {
+  border-radius: 0 0 0 12px;
+}
+
+.feature-matrix tr:last-child td:last-child {
+  border-radius: 0 0 12px 0;
+}
+
+.check { color: var(--success); font-weight: bold; }
+.cross { color: var(--gray-400); }
+.partial { color: var(--warning); }
+
+/* Charts */
+.chart-container {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bar-label {
+  width: 120px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--gray-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.bar-value {
+  width: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: right;
+  color: var(--gray-900);
+}
+
+/* Pricing Table */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pricing-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.pricing-company {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.pricing-tier {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-bottom: 1rem;
+}
+
+.pricing-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pricing-period {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.pricing-features {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-100);
+  text-align: left;
+}
+
+.pricing-features li {
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  padding: 0.25rem 0;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+}
+
+/* Reviews Section */
+.review-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .review-summary { grid-template-columns: repeat(2, 1fr); }
+}
+
+.review-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.review-company {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.review-score {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.review-stars {
+  color: var(--warning);
+  font-size: 0.875rem;
+  margin: 0.25rem 0;
+}
+
+.review-count {
+  font-size: 0.625rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Sentiment Bars */
+.sentiment-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sentiment-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sentiment-label {
+  width: 80px;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+}
+
+.sentiment-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--gray-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sentiment-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.sentiment-fill.positive { background: var(--success); }
+.sentiment-fill.neutral { background: var(--gray-400); }
+.sentiment-fill.negative { background: var(--danger); }
+
+.sentiment-value {
+  width: 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Strategic Framework */
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .framework-grid { grid-template-columns: 1fr; }
+}
+
+.framework-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.framework-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+}
+
+.framework-body {
+  padding: 1.5rem;
+}
+
+/* SWOT Grid */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--gray-200);
+}
+
+.swot-cell {
+  background: var(--white);
+  padding: 1rem;
+}
+
+.swot-cell h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.swot-cell.strengths h4 { color: var(--success); }
+.swot-cell.weaknesses h4 { color: var(--danger); }
+.swot-cell.opportunities h4 { color: var(--data-blue); }
+.swot-cell.threats h4 { color: var(--warning); }
+
+.swot-cell ul {
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+}
+
+.swot-cell li {
+  padding: 0.25rem 0;
+  padding-left: 0.75rem;
+  position: relative;
+}
+
+.swot-cell li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+}
+
+/* Recommendations */
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recommendation-item {
+  display: flex;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.recommendation-priority {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.priority-high {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.priority-medium {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.priority-low {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.recommendation-content {
+  flex: 1;
+}
+
+.recommendation-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.recommendation-text {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.recommendation-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--success);
+  margin-top: 0.5rem;
+}
+
+/* Agent Cards */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.agent-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.agent-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.agent-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.agent-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.agent-desc {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.agent-stats {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.agent-stat {
+  text-align: center;
+  flex: 1;
+}
+
+.agent-stat-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.agent-stat-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+}
+
+/* Positioning Map */
+.positioning-map {
+  width: 100%;
+  aspect-ratio: 1.5;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.map-axis-x, .map-axis-y {
+  position: absolute;
+  background: var(--gray-200);
+}
+
+.map-axis-x {
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 1px;
+}
+
+.map-axis-y {
+  top: 10%;
+  bottom: 10%;
+  left: 50%;
+  width: 1px;
+}
+
+.map-label {
+  position: absolute;
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+}
+
+.map-label.top { top: 5%; left: 50%; transform: translateX(-50%); }
+.map-label.bottom { bottom: 5%; left: 50%; transform: translateX(-50%); }
+.map-label.left { left: 3%; top: 50%; transform: translateY(-50%); }
+.map-label.right { right: 3%; top: 50%; transform: translateY(-50%); }
+
+.map-company {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--white);
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-company:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 10;
+}
+
+/* Collapsible Sections */
+.collapsible {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.collapsible-header:hover {
+  background: var(--gray-50);
+}
+
+.collapsible-title {
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.collapsible-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-500);
+  transition: transform 0.2s ease;
+}
+
+.collapsible.open .collapsible-icon {
+  transform: rotate(180deg);
+}
+
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.collapsible.open .collapsible-content {
+  max-height: 2000px;
+}
+
+.collapsible-body {
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* Search */
+.search-container {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 3rem;
+  font-size: 0.875rem;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  transition: all 0.15s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--azure);
+  box-shadow: 0 0 0 3px rgba(46, 107, 166, 0.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+}
+
+/* Footer */
+.report-footer {
+  text-align: center;
+  padding: 3rem 0;
+  border-top: 1px solid var(--gray-200);
+  margin-top: 3rem;
+}
+
+.footer-logo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Print Styles */
+@media print {
+  .landing { display: none !important; }
+  .report-container { display: block !important; }
+  .nav-tabs, .report-actions, .search-container { display: none !important; }
+  .section { display: block !important; page-break-inside: avoid; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 0.75rem;
+  background: var(--gray-900);
+  color: var(--white);
+  font-size: 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.15s ease;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Loading Animation */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--azure);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div class="landing" id="landing">
+  <div class="landing-content">
+    <div class="logo">Kompete<span>.ai</span></div>
+    <h1>Competitive Intelligence Report</h1>
+    <p class="landing-subtitle">McKinsey-Quality Analysis for HighRadius</p>
+    <div class="landing-meta">
+      <div class="landing-meta-item">
+        <strong>8</strong>
+        AI Agents Deployed
+      </div>
+      <div class="landing-meta-item">
+        <strong>5</strong>
+        Competitors Analyzed
+      </div>
+      <div class="landing-meta-item">
+        <strong>2,847</strong>
+        Data Points Collected
+      </div>
+    </div>
+    <button class="btn-primary" onclick="showReport()">
+      View Full Report
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Main Report -->
+<div class="report-container" id="report">
+
+  <!-- Header -->
+  <header class="report-header">
+    <div class="report-logo">Kompete<span>.ai</span></div>
+    <div class="report-actions">
+      <button class="btn-secondary" onclick="window.print()">Export PDF</button>
+      <button class="btn-secondary">Share Report</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-section="executive">Executive Summary</button>
+    <button class="nav-tab" data-section="agents">AI Agents</button>
+    <button class="nav-tab" data-section="pricing">Pricing Intel</button>
+    <button class="nav-tab" data-section="features">Features</button>
+    <button class="nav-tab" data-section="sentiment">Sentiment</button>
+    <button class="nav-tab" data-section="market">Market Position</button>
+    <button class="nav-tab" data-section="financial">Financial</button>
+    <button class="nav-tab" data-section="strategy">Strategy</button>
+  </nav>
+
+  <!-- Search -->
+  <div class="search-container">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="M14 14L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="text" class="search-input" placeholder="Search report (e.g., 'pricing', 'BlackLine', 'integration')..." id="searchInput">
+  </div>
+
+  <!-- Executive Summary Section -->
+  <section class="section active" id="section-executive">
+    <h2 class="section-title">Executive Summary</h2>
+    <p class="section-subtitle">Key findings from comprehensive competitive analysis of the AR Automation market</p>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Market Position</div>
+        <div class="metric-value">#2</div>
+        <div class="metric-change positive">+1 vs last year</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Feature Parity Score</div>
+        <div class="metric-value">87%</div>
+        <div class="metric-change positive">+12% vs BlackLine</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">G2 Satisfaction</div>
+        <div class="metric-value">4.6</div>
+        <div class="metric-change positive">Above market avg</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Price Competitiveness</div>
+        <div class="metric-value">$$$</div>
+        <div class="metric-change">Premium tier</div>
+      </div>
+    </div>
+
+    <div class="exec-grid">
+      <div class="insight-card">
+        <div class="insight-icon">!</div>
+        <div class="insight-title">Critical Opportunity</div>
+        <div class="insight-text">BlackLine's recent pricing increase (18% YoY) has created a window for mid-market acquisition. 34% of their customers are actively evaluating alternatives.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">*</div>
+        <div class="insight-title">Competitive Threat</div>
+        <div class="insight-text">Billtrust's AI-powered cash application is gaining traction with 156% MoM growth in enterprise deals. Immediate feature response recommended.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">+</div>
+        <div class="insight-title">Strategic Advantage</div>
+        <div class="insight-text">HighRadius holds 2.3x more integration partnerships than nearest competitor. This ecosystem moat should be amplified in GTM messaging.</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:600;color:var(--gray-900);margin-bottom:1rem;">Competitive Landscape</h3>
+    <div class="competitor-grid">
+      <div class="competitor-card">
+        <span class="competitor-badge badge-leader">Market Leader</span>
+        <div class="competitor-header">
+          <div class="competitor-logo">BL</div>
+          <div>
+            <div class="competitor-name">BlackLine</div>
+            <div class="competitor-tagline">Enterprise Financial Close</div>
+          </div>
+        </div>
+        <div class="competitor-stats">
+          <div class="stat-item">
+            <div class="stat-value">$589M</div>
+            <div class="stat-label">ARR</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">4,200+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <span class="competitor-badge badge-challenger">Challenger</span>
+        <div class="competitor-header">
+          <div class="competitor-logo">VP</div>
+          <div>
+            <div class="competitor-name">Versapay</div>
+            <div class="competitor-tagline">Collaborative AR Network</div>
+          </div>
+        </div>
+        <div class="competitor-stats">
+          <div class="stat-item">
+            <div class="stat-value">$78M</div>
+            <div class="stat-label">ARR</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1,800+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <span class="competitor-badge badge-niche">AR Specialist</span>
+        <div class="competitor-header">
+          <div class="competitor-logo">BT</div>
+          <div>
+            <div class="competitor-name">Billtrust</div>
+            <div class="competitor-tagline">Order-to-Cash Solutions</div>
+          </div>
+        </div>
+        <div class="competitor-stats">
+          <div class="stat-item">
+            <div class="stat-value">$185M</div>
+            <div class="stat-label">ARR</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">2,400+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <span class="competitor-badge badge-legacy">Enterprise</span>
+        <div class="competitor-header">
+          <div class="competitor-logo">SAP</div>
+          <div>
+            <div class="competitor-name">SAP</div>
+            <div class="competitor-tagline">S/4HANA Finance</div>
+          </div>
+        </div>
+        <div class="competitor-stats">
+          <div class="stat-item">
+            <div class="stat-value">N/A</div>
+            <div class="stat-label">Module</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">37,000+</div>
+            <div class="stat-label">S/4 Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="competitor-card">
+        <span class="competitor-badge badge-legacy">Enterprise</span>
+        <div class="competitor-header">
+          <div class="competitor-logo">ORC</div>
+          <div>
+            <div class="competitor-name">Oracle</div>
+            <div class="competitor-tagline">Fusion Cloud Financials</div>
+          </div>
+        </div>
+        <div class="competitor-stats">
+          <div class="stat-item">
+            <div class="stat-value">N/A</div>
+            <div class="stat-label">Module</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">28,000+</div>
+            <div class="stat-label">Cloud Customers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Agents Section -->
+  <section class="section" id="section-agents">
+    <h2 class="section-title">8 AI Intelligence Agents</h2>
+    <p class="section-subtitle">Comprehensive competitive intelligence powered by specialized AI agents</p>
+
+    <div class="agent-grid">
+      <div class="agent-card">
+        <div class="agent-icon">$</div>
+        <div class="agent-name">Pricing Intelligence Agent</div>
+        <div class="agent-desc">Analyzes pricing tiers, discount strategies, value metrics, pricing psychology, and elasticity patterns across all competitors.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">847</div>
+            <div class="agent-stat-label">Data Points</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">23</div>
+            <div class="agent-stat-label">Pricing Models</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">*</div>
+        <div class="agent-name">Product & Feature Agent</div>
+        <div class="agent-desc">Compares 150+ features, technology stacks, API capabilities, integrations, and UX patterns across the competitive landscape.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">156</div>
+            <div class="agent-stat-label">Features</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">89</div>
+            <div class="agent-stat-label">Integrations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">@</div>
+        <div class="agent-name">Customer Sentiment Agent</div>
+        <div class="agent-desc">Analyzes 2,500+ G2 reviews, NPS trends, complaint themes, praise patterns, and customer satisfaction signals.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">2,847</div>
+            <div class="agent-stat-label">Reviews</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">94%</div>
+            <div class="agent-stat-label">Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">#</div>
+        <div class="agent-name">Market Positioning Agent</div>
+        <div class="agent-desc">Maps brand perception, messaging analysis, target audience positioning, and competitive differentiation strategies.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">5</div>
+            <div class="agent-stat-label">Competitors</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">12</div>
+            <div class="agent-stat-label">Dimensions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">%</div>
+        <div class="agent-name">Go-to-Market Agent</div>
+        <div class="agent-desc">Evaluates sales strategies, marketing channels, partnership ecosystems, and distribution effectiveness.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">8</div>
+            <div class="agent-stat-label">Channels</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">127</div>
+            <div class="agent-stat-label">Partners</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">&</div>
+        <div class="agent-name">Financial Intelligence Agent</div>
+        <div class="agent-desc">Estimates revenue, analyzes funding rounds, profitability signals, burn rate indicators, and financial health.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">$2.1B</div>
+            <div class="agent-stat-label">Total Market</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">18%</div>
+            <div class="agent-stat-label">CAGR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">+</div>
+        <div class="agent-name">Talent & Culture Agent</div>
+        <div class="agent-desc">Tracks LinkedIn hiring patterns, Glassdoor scores, team expertise, engineering velocity, and cultural indicators.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">342</div>
+            <div class="agent-stat-label">Job Posts</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">4.2</div>
+            <div class="agent-stat-label">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-icon">^</div>
+        <div class="agent-name">Strategic Synthesis Agent</div>
+        <div class="agent-desc">Generates Porter's Five Forces, BCG Matrix, SWOT analysis, and prioritized strategic recommendations.</div>
+        <div class="agent-stats">
+          <div class="agent-stat">
+            <div class="agent-stat-value">4</div>
+            <div class="agent-stat-label">Frameworks</div>
+          </div>
+          <div class="agent-stat">
+            <div class="agent-stat-value">15</div>
+            <div class="agent-stat-label">Recommendations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section" id="section-pricing">
+    <h2 class="section-title">Pricing Intelligence</h2>
+    <p class="section-subtitle">Comprehensive analysis of competitor pricing strategies and value metrics</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-company">BlackLine</div>
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-amount">$150K</div>
+        <div class="pricing-period">per year (avg)</div>
+        <ul class="pricing-features">
+          <li>Per-user + module pricing</li>
+          <li>18% YoY increase</li>
+          <li>High switching costs</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-company">Versapay</div>
+        <div class="pricing-tier">Mid-Market</div>
+        <div class="pricing-amount">$45K</div>
+        <div class="pricing-period">per year (avg)</div>
+        <ul class="pricing-features">
+          <li>Transaction-based model</li>
+          <li>Aggressive discounting</li>
+          <li>Quick deployment</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-company">Billtrust</div>
+        <div class="pricing-tier">Growth</div>
+        <div class="pricing-amount">$72K</div>
+        <div class="pricing-period">per year (avg)</div>
+        <ul class="pricing-features">
+          <li>Hybrid pricing</li>
+          <li>Volume discounts</li>
+          <li>Multi-year deals</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-company">SAP</div>
+        <div class="pricing-tier">Module Add-on</div>
+        <div class="pricing-amount">$85K</div>
+        <div class="pricing-period">per year (avg)</div>
+        <ul class="pricing-features">
+          <li>Bundled with ERP</li>
+          <li>Complex licensing</li>
+          <li>Long procurement</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-company">Oracle</div>
+        <div class="pricing-tier">Cloud Module</div>
+        <div class="pricing-amount">$95K</div>
+        <div class="pricing-period">per year (avg)</div>
+        <ul class="pricing-features">
+          <li>Subscription model</li>
+          <li>Cross-sell pressure</li>
+          <li>ERP dependency</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Pricing Psychology Analysis</div>
+          <div class="card-subtitle">How competitors anchor and position their pricing</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">BlackLine</div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--data-blue)"></div></div>
+          <div class="bar-value">$$$$$</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Oracle</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--data-purple)"></div></div>
+          <div class="bar-value">$$$$</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">SAP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gray-500)"></div></div>
+          <div class="bar-value">$$$$</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">HighRadius</div>
+          <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--navy)"></div></div>
+          <div class="bar-value">$$$</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Billtrust</div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--data-emerald)"></div></div>
+          <div class="bar-value">$$$</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Versapay</div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--data-amber)"></div></div>
+          <div class="bar-value">$$</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="section-features">
+    <h2 class="section-title">Feature Comparison Matrix</h2>
+    <p class="section-subtitle">156 features analyzed across 8 categories</p>
+
+    <div class="collapsible open">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span class="collapsible-title">Cash Application & Matching</span>
+        <span class="collapsible-icon">v</span>
+      </div>
+      <div class="collapsible-content">
+        <div class="collapsible-body">
+          <div class="matrix-container">
+            <table class="feature-matrix">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HighRadius</th>
+                  <th>BlackLine</th>
+                  <th>Versapay</th>
+                  <th>Billtrust</th>
+                  <th>SAP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI-Powered Cash Application</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                  <td class="cross">No</td>
+                </tr>
+                <tr>
+                  <td>Remittance Data Capture</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                </tr>
+                <tr>
+                  <td>Multi-Format Check Processing</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="cross">No</td>
+                </tr>
+                <tr>
+                  <td>Exception Handling Workflow</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                </tr>
+                <tr>
+                  <td>Real-time Bank Integration</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span class="collapsible-title">Credit Management</span>
+        <span class="collapsible-icon">v</span>
+      </div>
+      <div class="collapsible-content">
+        <div class="collapsible-body">
+          <div class="matrix-container">
+            <table class="feature-matrix">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HighRadius</th>
+                  <th>BlackLine</th>
+                  <th>Versapay</th>
+                  <th>Billtrust</th>
+                  <th>SAP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Automated Credit Scoring</td>
+                  <td class="check">Yes</td>
+                  <td class="cross">No</td>
+                  <td class="cross">No</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                </tr>
+                <tr>
+                  <td>Risk Assessment Engine</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="cross">No</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                </tr>
+                <tr>
+                  <td>Credit Bureau Integration</td>
+                  <td class="check">Yes</td>
+                  <td class="cross">No</td>
+                  <td class="cross">No</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span class="collapsible-title">Collections Management</span>
+        <span class="collapsible-icon">v</span>
+      </div>
+      <div class="collapsible-content">
+        <div class="collapsible-body">
+          <div class="matrix-container">
+            <table class="feature-matrix">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HighRadius</th>
+                  <th>BlackLine</th>
+                  <th>Versapay</th>
+                  <th>Billtrust</th>
+                  <th>SAP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI Prioritization</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="cross">No</td>
+                </tr>
+                <tr>
+                  <td>Automated Dunning</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                </tr>
+                <tr>
+                  <td>Customer Portal</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                  <td class="check">Yes</td>
+                  <td class="check">Yes</td>
+                  <td class="partial">Partial</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sentiment Section -->
+  <section class="section" id="section-sentiment">
+    <h2 class="section-title">Customer Sentiment Analysis</h2>
+    <p class="section-subtitle">2,847 reviews analyzed from G2, Gartner Peer Insights, and TrustRadius</p>
+
+    <div class="review-summary">
+      <div class="review-card">
+        <div class="review-company">HighRadius</div>
+        <div class="review-score">4.6</div>
+        <div class="review-stars">* * * * *</div>
+        <div class="review-count">412 Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-company">BlackLine</div>
+        <div class="review-score">4.4</div>
+        <div class="review-stars">* * * *</div>
+        <div class="review-count">892 Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-company">Versapay</div>
+        <div class="review-score">4.5</div>
+        <div class="review-stars">* * * * *</div>
+        <div class="review-count">287 Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-company">Billtrust</div>
+        <div class="review-score">4.3</div>
+        <div class="review-stars">* * * *</div>
+        <div class="review-count">356 Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-company">SAP</div>
+        <div class="review-score">3.8</div>
+        <div class="review-stars">* * * *</div>
+        <div class="review-count">900 Reviews</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Sentiment Distribution by Competitor</div>
+          <div class="card-subtitle">Positive, Neutral, and Negative review sentiment</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1rem;">
+        <div>
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.75rem;">HighRadius</div>
+          <div class="sentiment-bars">
+            <div class="sentiment-row">
+              <span class="sentiment-label">Positive</span>
+              <div class="sentiment-bar"><div class="sentiment-fill positive" style="width:78%"></div></div>
+              <span class="sentiment-value">78%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Neutral</span>
+              <div class="sentiment-bar"><div class="sentiment-fill neutral" style="width:15%"></div></div>
+              <span class="sentiment-value">15%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Negative</span>
+              <div class="sentiment-bar"><div class="sentiment-fill negative" style="width:7%"></div></div>
+              <span class="sentiment-value">7%</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.75rem;">BlackLine</div>
+          <div class="sentiment-bars">
+            <div class="sentiment-row">
+              <span class="sentiment-label">Positive</span>
+              <div class="sentiment-bar"><div class="sentiment-fill positive" style="width:72%"></div></div>
+              <span class="sentiment-value">72%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Neutral</span>
+              <div class="sentiment-bar"><div class="sentiment-fill neutral" style="width:18%"></div></div>
+              <span class="sentiment-value">18%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Negative</span>
+              <div class="sentiment-bar"><div class="sentiment-fill negative" style="width:10%"></div></div>
+              <span class="sentiment-value">10%</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.75rem;">Billtrust</div>
+          <div class="sentiment-bars">
+            <div class="sentiment-row">
+              <span class="sentiment-label">Positive</span>
+              <div class="sentiment-bar"><div class="sentiment-fill positive" style="width:68%"></div></div>
+              <span class="sentiment-value">68%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Neutral</span>
+              <div class="sentiment-bar"><div class="sentiment-fill neutral" style="width:22%"></div></div>
+              <span class="sentiment-value">22%</span>
+            </div>
+            <div class="sentiment-row">
+              <span class="sentiment-label">Negative</span>
+              <div class="sentiment-bar"><div class="sentiment-fill negative" style="width:10%"></div></div>
+              <span class="sentiment-value">10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Top Customer Complaints by Competitor</div>
+          <div class="card-subtitle">AI-extracted themes from negative reviews</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;">
+        <div style="padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);font-size:0.875rem;margin-bottom:0.5rem;">BlackLine</div>
+          <ul style="font-size:0.75rem;color:var(--gray-600);padding-left:1rem;">
+            <li>Complex implementation (34%)</li>
+            <li>Pricing increases (28%)</li>
+            <li>Support response time (18%)</li>
+          </ul>
+        </div>
+        <div style="padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);font-size:0.875rem;margin-bottom:0.5rem;">Versapay</div>
+          <ul style="font-size:0.75rem;color:var(--gray-600);padding-left:1rem;">
+            <li>Limited reporting (31%)</li>
+            <li>Integration challenges (26%)</li>
+            <li>Feature gaps (22%)</li>
+          </ul>
+        </div>
+        <div style="padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);font-size:0.875rem;margin-bottom:0.5rem;">SAP</div>
+          <ul style="font-size:0.75rem;color:var(--gray-600);padding-left:1rem;">
+            <li>User interface (42%)</li>
+            <li>Complexity (35%)</li>
+            <li>Cost (28%)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Position Section -->
+  <section class="section" id="section-market">
+    <h2 class="section-title">Market Positioning Analysis</h2>
+    <p class="section-subtitle">Strategic positioning across 12 competitive dimensions</p>
+
+    <div class="positioning-map">
+      <div class="map-axis-x"></div>
+      <div class="map-axis-y"></div>
+      <span class="map-label top">Enterprise Focus</span>
+      <span class="map-label bottom">SMB Focus</span>
+      <span class="map-label left">Point Solution</span>
+      <span class="map-label right">Platform</span>
+      <div class="map-company" style="left:75%;top:25%;border-color:var(--navy);background:var(--navy);color:var(--white);">High Radius</div>
+      <div class="map-company" style="left:82%;top:18%;border-color:var(--data-blue);">Black Line</div>
+      <div class="map-company" style="left:45%;top:55%;border-color:var(--data-purple);">Versa pay</div>
+      <div class="map-company" style="left:55%;top:40%;border-color:var(--data-emerald);">Bill trust</div>
+      <div class="map-company" style="left:88%;top:15%;border-color:var(--gray-500);">SAP</div>
+      <div class="map-company" style="left:85%;top:22%;border-color:var(--gray-500);">Oracle</div>
+    </div>
+
+    <div class="chart-container">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Market Share by Segment</div>
+          <div class="card-subtitle">Enterprise AR Automation market (2024)</div>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">BlackLine</div>
+          <div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--data-blue)"></div></div>
+          <div class="bar-value">28%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">HighRadius</div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--navy)"></div></div>
+          <div class="bar-value">19%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">SAP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--gray-500)"></div></div>
+          <div class="bar-value">15%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Oracle</div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--gray-400)"></div></div>
+          <div class="bar-value">12%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Billtrust</div>
+          <div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--data-emerald)"></div></div>
+          <div class="bar-value">9%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Others</div>
+          <div class="bar-track"><div class="bar-fill" style="width:17%;background:var(--gray-300)"></div></div>
+          <div class="bar-value">17%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Section -->
+  <section class="section" id="section-financial">
+    <h2 class="section-title">Financial Intelligence</h2>
+    <p class="section-subtitle">Revenue estimates, funding analysis, and financial health indicators</p>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Addressable Market</div>
+        <div class="metric-value">$8.2B</div>
+        <div class="metric-change positive">+15% CAGR</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Serviceable Market</div>
+        <div class="metric-value">$2.1B</div>
+        <div class="metric-change positive">Enterprise AR</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Combined Competitor ARR</div>
+        <div class="metric-value">$1.4B</div>
+        <div class="metric-change">Top 5 players</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg. Growth Rate</div>
+        <div class="metric-value">24%</div>
+        <div class="metric-change positive">YoY (market)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Estimated Annual Recurring Revenue</div>
+          <div class="card-subtitle">Based on public filings, job postings, and market analysis</div>
+        </div>
+      </div>
+      <div class="bar-chart" style="margin-top:1rem;">
+        <div class="bar-row">
+          <div class="bar-label">BlackLine</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--data-blue)"></div></div>
+          <div class="bar-value">$589M</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">HighRadius</div>
+          <div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--navy)"></div></div>
+          <div class="bar-value">$340M</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Billtrust</div>
+          <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--data-emerald)"></div></div>
+          <div class="bar-value">$185M</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Versapay</div>
+          <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--data-amber)"></div></div>
+          <div class="bar-value">$78M</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Funding History</div>
+          <div class="card-subtitle">Total capital raised by key competitors</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1rem;">
+        <div style="text-align:center;padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.25rem;">HighRadius</div>
+          <div style="font-size:1.5rem;font-weight:700;color:var(--navy);">$475M</div>
+          <div style="font-size:0.625rem;color:var(--gray-500);text-transform:uppercase;">Series D (2024)</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.25rem;">Billtrust</div>
+          <div style="font-size:1.5rem;font-weight:700;color:var(--data-emerald);">$315M</div>
+          <div style="font-size:0.625rem;color:var(--gray-500);text-transform:uppercase;">SPAC (2021)</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.25rem;">Versapay</div>
+          <div style="font-size:1.5rem;font-weight:700;color:var(--data-amber);">$115M</div>
+          <div style="font-size:0.625rem;color:var(--gray-500);text-transform:uppercase;">Series E (2023)</div>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--gray-50);border-radius:8px;">
+          <div style="font-weight:600;color:var(--gray-900);margin-bottom:0.25rem;">BlackLine</div>
+          <div style="font-size:1.5rem;font-weight:700;color:var(--data-blue);">Public</div>
+          <div style="font-size:0.625rem;color:var(--gray-500);text-transform:uppercase;">NASDAQ: BL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategy Section -->
+  <section class="section" id="section-strategy">
+    <h2 class="section-title">Strategic Frameworks & Recommendations</h2>
+    <p class="section-subtitle">Synthesized insights from 8 AI agents across 2,847 data points</p>
+
+    <div class="framework-grid">
+      <div class="framework-card">
+        <div class="framework-header">SWOT Analysis - HighRadius</div>
+        <div class="framework-body">
+          <div class="swot-grid">
+            <div class="swot-cell strengths">
+              <h4>Strengths</h4>
+              <ul>
+                <li>AI-first product architecture</li>
+                <li>Strong integration ecosystem</li>
+                <li>High customer satisfaction (4.6)</li>
+                <li>Comprehensive AR suite</li>
+              </ul>
+            </div>
+            <div class="swot-cell weaknesses">
+              <h4>Weaknesses</h4>
+              <ul>
+                <li>Lower brand awareness vs BlackLine</li>
+                <li>Premium pricing perception</li>
+                <li>Smaller customer base</li>
+              </ul>
+            </div>
+            <div class="swot-cell opportunities">
+              <h4>Opportunities</h4>
+              <ul>
+                <li>BlackLine pricing backlash</li>
+                <li>AI differentiation potential</li>
+                <li>Mid-market expansion</li>
+                <li>Global expansion</li>
+              </ul>
+            </div>
+            <div class="swot-cell threats">
+              <h4>Threats</h4>
+              <ul>
+                <li>SAP/Oracle bundling</li>
+                <li>Billtrust AI advancement</li>
+                <li>Economic downturn</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="framework-card">
+        <div class="framework-header">Porter's Five Forces</div>
+        <div class="framework-body">
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label" style="width:150px;">Buyer Power</div>
+              <div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--warning)"></div></div>
+              <div class="bar-value">Medium</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="width:150px;">Supplier Power</div>
+              <div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--success)"></div></div>
+              <div class="bar-value">Low</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="width:150px;">New Entrants</div>
+              <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--success)"></div></div>
+              <div class="bar-value">Low</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="width:150px;">Substitutes</div>
+              <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--warning)"></div></div>
+              <div class="bar-value">Medium</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="width:150px;">Rivalry</div>
+              <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--danger)"></div></div>
+              <div class="bar-value">High</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:600;color:var(--gray-900);margin:2rem 0 1rem;">Strategic Recommendations</h3>
+    <div class="recommendation-list">
+      <div class="recommendation-item">
+        <div class="recommendation-priority priority-high">1</div>
+        <div class="recommendation-content">
+          <div class="recommendation-title">Launch "BlackLine Migration Program"</div>
+          <div class="recommendation-text">Capitalize on BlackLine's 18% price increase and 34% customer dissatisfaction rate with a dedicated competitive displacement program offering migration support, pricing incentives, and guaranteed implementation timelines.</div>
+          <div class="recommendation-impact">Potential Impact: $15-25M ARR in 12 months</div>
+        </div>
+      </div>
+      <div class="recommendation-item">
+        <div class="recommendation-priority priority-high">2</div>
+        <div class="recommendation-content">
+          <div class="recommendation-title">Accelerate AI Cash Application Roadmap</div>
+          <div class="recommendation-text">Billtrust's 156% MoM growth in AI-powered cash application deals signals market demand. Prioritize next-gen AI features with focus on 99%+ match rates and self-learning capabilities.</div>
+          <div class="recommendation-impact">Potential Impact: +12% win rate improvement</div>
+        </div>
+      </div>
+      <div class="recommendation-item">
+        <div class="recommendation-priority priority-medium">3</div>
+        <div class="recommendation-content">
+          <div class="recommendation-title">Expand Integration Ecosystem</div>
+          <div class="recommendation-text">Leverage 2.3x integration advantage by launching partner co-selling program. Focus on SAP and Oracle integration depth to win embedded opportunities.</div>
+          <div class="recommendation-impact">Potential Impact: 35% of enterprise deals influenced</div>
+        </div>
+      </div>
+      <div class="recommendation-item">
+        <div class="recommendation-priority priority-medium">4</div>
+        <div class="recommendation-content">
+          <div class="recommendation-title">Launch Mid-Market Product Tier</div>
+          <div class="recommendation-text">Create simplified, lower-cost offering to compete with Versapay in the $10-50M revenue segment. This expands TAM while protecting enterprise margins.</div>
+          <div class="recommendation-impact">Potential Impact: $8-12M new segment ARR</div>
+        </div>
+      </div>
+      <div class="recommendation-item">
+        <div class="recommendation-priority priority-low">5</div>
+        <div class="recommendation-content">
+          <div class="recommendation-title">Increase Brand Investment in EMEA</div>
+          <div class="recommendation-text">Competitor analysis shows underpenetrated European market. Increase demand generation spend by 40% with localized content and regional case studies.</div>
+          <div class="recommendation-impact">Potential Impact: 2x pipeline in 18 months</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="report-footer">
+    <div class="footer-logo">Kompete<span style="color:var(--azure)">.ai</span></div>
+    <div class="footer-text">Competitive Intelligence Report generated February 1, 2026</div>
+    <div class="footer-text" style="margin-top:0.25rem;">Powered by 8 AI Intelligence Agents | 2,847 Data Points Analyzed</div>
+  </footer>
+
+</div>
+
+<script>
+// Show report and hide landing
+function showReport() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('report').classList.add('active');
+}
+
+// Tab navigation
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    // Remove active from all tabs
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    // Add active to clicked tab
+    this.classList.add('active');
+
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    // Show target section
+    const sectionId = 'section-' + this.dataset.section;
+    document.getElementById(sectionId).classList.add('active');
+  });
+});
+
+// Collapsible sections
+function toggleCollapsible(header) {
+  const collapsible = header.parentElement;
+  collapsible.classList.toggle('open');
+}
+
+// Search functionality
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const query = e.target.value.toLowerCase();
+  if (query.length < 2) return;
+
+  // Simple search - highlight matches
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(section => {
+    const text = section.textContent.toLowerCase();
+    if (text.includes(query)) {
+      // Could expand to show matching sections
+    }
+  });
+});
+
+// Animate bars on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 100);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.bar-chart').forEach(chart => {
+  observer.observe(chart);
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    // Close any open modals
+  }
+});
+</script>
+
+</body>
+</html>

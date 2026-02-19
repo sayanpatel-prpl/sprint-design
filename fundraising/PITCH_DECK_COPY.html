@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompete.ai - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 80px 100px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide-specific backgrounds - solid blue */
+        .slide-1, .slide-2, .slide-3, .slide-4, .slide-5, .slide-6, .slide-7,
+        .slide-8, .slide-9, .slide-10, .slide-11, .slide-12, .slide-13,
+        .slide-14, .slide-15, .slide-16, .slide-17, .slide-18 {
+            background: #5a67d8;
+        }
+
+        /* Dark blue accent for branding */
+        .brand-accent {
+            color: #1a365d;
+        }
+
+        /* Problem slide specific styles */
+        .pain-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            padding: 30px 0;
+        }
+        .pain-point-icon {
+            font-size: 48px;
+            min-width: 70px;
+            opacity: 0.9;
+        }
+        .pain-point-content h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .pain-point-content p {
+            font-size: 20px;
+            line-height: 1.5;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        .slide-logo {
+            position: absolute;
+            bottom: 40px;
+            right: 100px;
+            font-size: 24px;
+            font-weight: 700;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        p, li {
+            font-size: 28px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        li:before {
+            content: "→ ";
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .subtitle {
+            font-size: 32px;
+            opacity: 0.9;
+            margin-top: -20px;
+            margin-bottom: 40px;
+        }
+
+        .metric {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 20px 40px;
+            border-radius: 10px;
+            margin: 10px 20px 10px 0;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .highlight {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            right: 100px;
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(0,0,0,0.7);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .slide-number {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 24px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        th {
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .big-number {
+            font-size: 96px;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .slide-16 h2, .slide-17 h2, .slide-18 h2,
+        .slide-16 p, .slide-17 p, .slide-18 p,
+        .slide-16 li, .slide-17 li, .slide-18 li {
+            color: #333;
+        }
+
+        .slide-16 .box, .slide-17 .box, .slide-18 .box {
+            background: rgba(0,0,0,0.1);
+        }
+
+        .slide-16 th, .slide-16 td,
+        .slide-17 th, .slide-17 td,
+        .slide-18 th, .slide-18 td {
+            border-bottom: 2px solid rgba(0,0,0,0.2);
+        }
+
+        .slide-16 th, .slide-17 th, .slide-18 th {
+            background: rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-1 active">
+            <h1>Kompete<span style="color: #1a365d;">.ai</span></h1>
+            <p class="subtitle">AI-Powered Competitive Intelligence for B2B SaaS</p>
+            <p style="margin-top: 60px; font-size: 32px;">McKinsey-quality reports. $1,500/month. Delivered by AI.</p>
+            <div class="footer">Antler Singapore | February 2026</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide slide-2">
+            <h2 style="font-size: 42px; margin-bottom: 10px;">Strategic Decisions Fail Without Real-Time Competitive Clarity</h2>
+            <p class="subtitle" style="margin-top: 0; opacity: 0.85; font-size: 20px; margin-bottom: 40px;">Product, pricing, and positioning choices made in the dark cost B2B SaaS companies $2.4M+ annually in lost deals and missed opportunities.</p>
+            <div class="grid-2" style="gap: 50px 80px;">
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="6" cy="6" r="3"/>
+                            <circle cx="18" cy="6" r="3"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="18" r="3"/>
+                            <path d="M9 6h6M6 9v6M18 9v6M9 18h6" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Data Scattered Everywhere</h3>
+                        <p>G2 reviews, pricing pages, product announcements, LinkedIn—fragmented across 10+ sources with no unified view.</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            <path d="M8 12l2 2 4-4"/>
+                            <path d="M18 6l-3 3"/>
+                            <circle cx="19" cy="5" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Tools Monitor, They Don't Analyze</h3>
+                        <p>You get 50 Slack alerts when a competitor updates their website—but no answer to "What should we actually DO about this?"</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                            <line x1="10" y1="6.5" x2="14" y2="6.5" stroke-dasharray="2 1"/>
+                            <line x1="6.5" y1="10" x2="6.5" y2="14" stroke-dasharray="2 1"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Manual Tracking Doesn't Scale</h3>
+                        <p>10+ hours/week wasted on spreadsheets that are outdated before they're finished. No automatic refresh, no synthesis.</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                            <path d="M4 4l2 2"/>
+                            <path d="M20 4l-2 2"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>No Systematic Process</h3>
+                        <p>Intel collected ad-hoc, "when someone asks." Major competitor moves are missed or reported too late to take action.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo">Kompete<span style="color: #1a365d;">.ai</span></div>
+        </div>
+
+        <!-- Slide 3: The Solution -->
+        <div class="slide slide-3">
+            <h2 style="font-size: 42px; margin-bottom: 10px;">Your Strategic Intelligence Command Center</h2>
+            <p class="subtitle" style="margin-top: 0; opacity: 0.85; font-size: 20px; margin-bottom: 40px;">McKinsey-grade competitive intelligence, automated by AI—delivered monthly at 1% of the cost.</p>
+            <div class="grid-2" style="gap: 50px 80px;">
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                            <path d="M9 21V9"/>
+                            <circle cx="15" cy="15" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Unified Data Platform</h3>
+                        <p>G2 reviews, pricing pages, product announcements, and more—all consolidated into one strategic view. No more tab juggling.</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>AI-Powered Strategic Analysis</h3>
+                        <p>Not just alerts—framework-driven insights using Porter's Five Forces, BCG Matrix, and SWOT. Answers "What should we DO?"</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8"/>
+                            <path d="M12 17v4"/>
+                            <path d="M7 8h2"/>
+                            <path d="M7 11h4"/>
+                            <circle cx="16" cy="10" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Automated Data Collection</h3>
+                        <p>4 specialized AI agents continuously gather and analyze pricing, product, reviews, and strategy. Zero manual work.</p>
+                    </div>
+                </div>
+                <div class="pain-point">
+                    <div class="pain-point-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4"/>
+                            <path d="M8 2v4"/>
+                            <path d="M3 10h18"/>
+                            <path d="M8 14h.01"/>
+                            <path d="M12 14h.01"/>
+                            <path d="M16 14h.01"/>
+                            <path d="M8 18h.01"/>
+                            <path d="M12 18h.01"/>
+                        </svg>
+                    </div>
+                    <div class="pain-point-content">
+                        <h3>Monthly Strategic Reports</h3>
+                        <p>20-30 page reports delivered on schedule. Ongoing intelligence, not one-time projects. Always current, always actionable.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo">Kompete<span style="color: #1a365d;">.ai</span></div>
+        </div>
+
+        <!-- Slide 4: How It Works -->
+        <div class="slide slide-4">
+            <h2 style="font-size: 42px; margin-bottom: 10px;">Strategic Intelligence Powered by AI-Native Architecture</h2>
+            <p class="subtitle" style="margin-top: 0; opacity: 0.85; font-size: 20px; margin-bottom: 40px;">From raw competitive data to boardroom-ready strategic recommendations—fully automated, continuously updated.</p>
+            <div style="display: flex; justify-content: center; align-items: center;">
+                <div style="display: flex; flex-direction: column; align-items: center; width: 85%;">
+                    <!-- Row 1: Data Collection -->
+                    <div style="display: grid; grid-template-columns: 280px 1fr; gap: 15px; width: 100%;">
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; gap: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                            <h3 style="font-size: 17px; margin: 0;">Data Collection Layer</h3>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Pricing</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">GTM / Positioning</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Campaign Analysis</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">User Reviews</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Features</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Feature Gaps</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Integrations</span>
+                        </div>
+                    </div>
+                    <!-- Dotted Line -->
+                    <div style="border-left: 3px dotted rgba(255,255,255,0.4); height: 18px;"></div>
+                    <!-- Row 2: Specialized Agent -->
+                    <div style="display: grid; grid-template-columns: 280px 1fr; gap: 15px; width: 100%;">
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; gap: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <path d="M8 21h8"/>
+                                <path d="M12 17v4"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <h3 style="font-size: 17px; margin: 0;">Specialized Agent Layer</h3>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Pricing Agent</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">GTM Agent</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Sentiment Agent</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Product Agent</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Strategy Agent</span>
+                        </div>
+                    </div>
+                    <!-- Dotted Line -->
+                    <div style="border-left: 3px dotted rgba(255,255,255,0.4); height: 18px;"></div>
+                    <!-- Row 3: Strategic Intelligence -->
+                    <div style="display: grid; grid-template-columns: 280px 1fr; gap: 15px; width: 100%;">
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; gap: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <h3 style="font-size: 17px; margin: 0;">Strategic Intelligence Layer</h3>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Porter's Five Forces</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">BCG Matrix</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">SWOT Analysis</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Positioning Maps</span>
+                        </div>
+                    </div>
+                    <!-- Dotted Line -->
+                    <div style="border-left: 3px dotted rgba(255,255,255,0.4); height: 18px;"></div>
+                    <!-- Row 4: Report & Alerts -->
+                    <div style="display: grid; grid-template-columns: 280px 1fr; gap: 15px; width: 100%;">
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; gap: 12px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <h3 style="font-size: 17px; margin: 0;">Report & Alerts Layer</h3>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px 25px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Monthly Reports</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Real-Time Alerts</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Pricing Changes</span>
+                            <span style="background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px;">Positioning Shifts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo">Kompete<span style="color: #1a365d;">.ai</span></div>
+        </div>
+
+        <!-- Slide 5: Market Opportunity -->
+        <div class="slide slide-5">
+            <h2 style="font-size: 42px; margin-bottom: 10px;">Market Opportunity</h2>
+            <p class="subtitle" style="margin-top: 0; opacity: 0.85; font-size: 20px; margin-bottom: 40px;">The competitive intelligence market is growing rapidly as B2B SaaS proliferates.</p>
+            <div class="grid-3" style="gap: 40px;">
+                <div class="box" style="text-align: center; padding: 25px;">
+                    <h3 style="font-size: 24px;">TAM</h3>
+                    <div class="big-number" style="font-size: 72px;">$12B</div>
+                    <p style="font-size: 18px;">All B2B SaaS globally</p>
+                </div>
+                <div class="box" style="text-align: center; padding: 25px;">
+                    <h3 style="font-size: 24px;">SAM</h3>
+                    <div class="big-number" style="font-size: 72px;">$3B</div>
+                    <p style="font-size: 18px;">B2B SaaS $10M+ ARR</p>
+                </div>
+                <div class="box" style="text-align: center; padding: 25px;">
+                    <h3 style="font-size: 24px;">SOM</h3>
+                    <div class="big-number" style="font-size: 72px;">$300M</div>
+                    <p style="font-size: 18px;">3-year capture target</p>
+                </div>
+            </div>
+            <p style="margin-top: 50px; font-size: 24px; text-align: center;">
+                With <strong>30,000+ B2B SaaS companies</strong> and new competitors launching daily, disruption happens overnight—real-time intelligence is no longer optional.
+            </p>
+            <div class="slide-logo">Kompete<span style="color: #1a365d;">.ai</span></div>
+        </div>
+
+        <!-- Slide 6: Product Demo -->
+        <div class="slide slide-6">
+            <h2>Product: Multi-Customer SaaS Platform</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Core Features</h3>
+                    <ul>
+                        <li>Analyze 5 competitors per customer</li>
+                        <li>Monthly strategic reports (HTML + PDF)</li>
+                        <li>Admin dashboard (frameworks, knowledge library)</li>
+                        <li>Industry-agnostic (any B2B SaaS vertical)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Technology Edge</h3>
+                    <ul>
+                        <li><strong>AI-First:</strong> Google Gemini for analysis</li>
+                        <li><strong>Framework-Driven:</strong> Consulting frameworks built-in</li>
+                        <li><strong>Multi-Tenant:</strong> One codebase, unlimited customers</li>
+                        <li><strong>Capital Efficient:</strong> $91 to build MVP</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 28px; opacity: 0.9;">
+                <strong>Status:</strong> 7-week sprint to March 20, 2026 → First customer (HighRadius) launching
+            </p>
+        </div>
+
+        <!-- Slide 7: Business Model -->
+        <div class="slide slide-7">
+            <h2>Business Model</h2>
+            <table>
+                <tr>
+                    <th>Plan</th>
+                    <th>Price/Month</th>
+                    <th>Features</th>
+                </tr>
+                <tr>
+                    <td><strong>Starter</strong></td>
+                    <td>$1,500</td>
+                    <td>1 report, 5 competitors</td>
+                </tr>
+                <tr>
+                    <td><strong>Professional</strong></td>
+                    <td>$2,500</td>
+                    <td>2 reports, 10 competitors</td>
+                </tr>
+                <tr>
+                    <td><strong>Enterprise</strong></td>
+                    <td>Custom</td>
+                    <td>Unlimited reports, API access, white-label</td>
+                </tr>
+            </table>
+            <div class="grid-2" style="margin-top: 60px;">
+                <div class="box">
+                    <h3>Unit Economics</h3>
+                    <p>COGS: $38/customer/month<br>
+                    Gross Margin: <strong>97%</strong><br>
+                    LTV:CAC: <strong>13.5:1</strong></p>
+                </div>
+                <div class="box">
+                    <h3>Year 1 Projection</h3>
+                    <p>25 customers by Month 12<br>
+                    Revenue: <strong>$200K</strong><br>
+                    Gross Profit: <strong>$189K</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Traction -->
+        <div class="slide slide-8">
+            <h2>Traction & Validation</h2>
+            <div class="box" style="margin-top: 40px; padding: 40px;">
+                <h3>✅ First Customer Committed</h3>
+                <p style="font-size: 36px; font-weight: 700; margin-top: 20px;">
+                    HighRadius ($100M+ ARR fintech company)
+                </p>
+                <p style="margin-top: 20px;">First report delivery: March 20, 2026 (48 days from today)</p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="box">
+                    <h3>7-Week Sprint Status</h3>
+                    <p>• Planning complete: 54 issues, 129 story points<br>
+                    • Tech stack validated for production<br>
+                    • HLD/LLD documentation complete<br>
+                    • Ready to build</p>
+                </div>
+                <div class="box">
+                    <h3>Validation Milestones</h3>
+                    <p>• March 20: First report delivered<br>
+                    • April: Customers #2-3 onboarded<br>
+                    • May-June: 10 customers, PMF validation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Competition -->
+        <div class="slide slide-9">
+            <h2>Competitive Advantage</h2>
+            <table style="font-size: 22px;">
+                <tr>
+                    <th>Competitor</th>
+                    <th>Their Approach</th>
+                    <th>Our Advantage</th>
+                </tr>
+                <tr>
+                    <td><strong>Klue</strong><br>$2K-5K/mo</td>
+                    <td>Monitoring tool (Slack alerts)</td>
+                    <td>Strategic intelligence + consulting frameworks</td>
+                </tr>
+                <tr>
+                    <td><strong>Kompyte</strong><br>$1.5K-3K/mo</td>
+                    <td>Feature tracking</td>
+                    <td>Full strategic analysis (pricing, positioning, recommendations)</td>
+                </tr>
+                <tr>
+                    <td><strong>McKinsey</strong><br>$500K+</td>
+                    <td>One-time project</td>
+                    <td>Ongoing intelligence, 99% cheaper</td>
+                </tr>
+                <tr>
+                    <td><strong>In-House Analyst</strong><br>$100K/year</td>
+                    <td>Manual research</td>
+                    <td>Automated, consistent, framework-driven</td>
+                </tr>
+            </table>
+            <p style="margin-top: 40px; font-size: 32px; font-weight: 700;">
+                We're the <span class="highlight">first AI-native strategic competitive intelligence platform</span>
+            </p>
+        </div>
+
+        <!-- Slide 10: Go-to-Market -->
+        <div class="slide slide-10">
+            <h2>Go-to-Market Strategy</h2>
+            <div class="grid-3" style="margin-top: 40px;">
+                <div class="box">
+                    <h3>Phase 1</h3>
+                    <p style="font-size: 24px;"><strong>Months 1-3</strong></p>
+                    <p>Founder-led sales<br>
+                    Target: 3-5 customers<br>
+                    Channel: Warm network, Product Hunt<br>
+                    CAC: $0-500</p>
+                </div>
+                <div class="box">
+                    <h3>Phase 2</h3>
+                    <p style="font-size: 24px;"><strong>Months 4-6</strong></p>
+                    <p>Content marketing<br>
+                    Target: 10 customers total<br>
+                    Channel: SEO, case studies, LinkedIn<br>
+                    CAC: $500-1,000</p>
+                </div>
+                <div class="box">
+                    <h3>Phase 3</h3>
+                    <p style="font-size: 24px;"><strong>Months 7-12</strong></p>
+                    <p>Sales team<br>
+                    Target: 25-50 customers<br>
+                    Channel: 1 SDR + 1 AE, paid ads<br>
+                    CAC: $1,000-2,000</p>
+                </div>
+            </div>
+            <div class="box" style="margin-top: 40px;">
+                <h3>Ideal Customer Profile</h3>
+                <p>B2B SaaS, $10M-100M ARR, 50-500 employees, competitive market (3+ rivals)<br>
+                Decision maker: CSO, VP Product, VP Marketing, CEO</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Team -->
+        <div class="slide slide-11">
+            <h2>Team</h2>
+            <div class="box" style="margin-top: 40px; padding: 50px;">
+                <h3>Prateek Kurkanji - Founder</h3>
+                <p style="margin-top: 30px; font-size: 32px;">
+                    [Add your relevant experience]<br><br>
+                    • Product + Engineering + Go-to-Market expertise<br>
+                    • Executed comprehensive 7-week sprint plan (200+ pages documentation)<br>
+                    • Building solo with Claude Code (70% faster development)<br>
+                    • Capital efficiency: <strong>$91 to build MVP</strong>
+                </p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="box">
+                    <h3>Hiring Plan (Post-PMF)</h3>
+                    <p>Month 6: Customer Success Manager<br>
+                    Month 9: SDR (outbound sales)<br>
+                    Month 12: Full-stack Engineer</p>
+                </div>
+                <div class="box">
+                    <h3>Why This Team Wins</h3>
+                    <p>Technical capability ✓<br>
+                    Business acumen ✓<br>
+                    Resourcefulness ✓<br>
+                    Execution speed ✓</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Capital Efficiency -->
+        <div class="slide slide-12">
+            <h2>Capital Efficiency</h2>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="box" style="text-align: center;">
+                    <h3>MVP Cost</h3>
+                    <div class="big-number" style="font-size: 80px;">$91</div>
+                    <p>7-week development sprint<br>(Infrastructure + API testing)</p>
+                </div>
+                <div class="box" style="text-align: center;">
+                    <h3>Year 1 Operating Costs</h3>
+                    <div class="big-number" style="font-size: 80px;">$10.5K</div>
+                    <p>Infrastructure + APIs<br>(Excludes labor)</p>
+                </div>
+            </div>
+            <div class="box" style="margin-top: 40px; padding: 40px;">
+                <h3>Break-Even Analysis</h3>
+                <p style="font-size: 36px; font-weight: 700; margin-top: 20px;">
+                    Break-even at <span class="highlight">1 customer</span> ($1,500 MRR > $68 monthly costs)
+                </p>
+                <p style="margin-top: 30px; font-size: 28px;">
+                    Year 1: 25 customers → <strong>$200K revenue</strong> - $10.5K costs = <strong>$189.5K gross profit</strong> (95% margin)
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Why Now? -->
+        <div class="slide slide-13">
+            <h2>Why Now?</h2>
+            <div style="margin-top: 50px;">
+                <div class="box" style="margin-bottom: 30px; padding: 40px;">
+                    <h3>🤖 AI Breakthrough</h3>
+                    <p>Gemini/GPT-4 can now replace human analysts for research<br>
+                    Cost: <strong>$0.10/API call</strong> vs. $50/hour analyst<br>
+                    Speed: <strong>10-minute analysis</strong> vs. 2-week human report</p>
+                </div>
+                <div class="box" style="margin-bottom: 30px; padding: 40px;">
+                    <h3>📈 Market Maturity</h3>
+                    <p>B2B SaaS proliferation → more competitors → higher need<br>
+                    Existing tools (Klue, Kompyte) prove market demand<br>
+                    But: <strong>No AI-native strategic CI solution exists</strong></p>
+                </div>
+                <div class="box" style="padding: 40px;">
+                    <h3>⚡ Timing Advantage</h3>
+                    <p><strong>First-mover</strong> in AI-powered strategic CI (not just monitoring)<br>
+                    Competitors still using manual aggregation<br>
+                    LLM quality crossed "good enough" threshold in 2024-2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Vision -->
+        <div class="slide slide-14">
+            <h2>3-Year Vision</h2>
+            <div class="grid-2" style="margin-top: 60px;">
+                <div class="box" style="padding: 40px;">
+                    <h3>Year 1 (2026)</h3>
+                    <p style="font-size: 32px;">25-50 customers<br>
+                    $40K MRR<br>
+                    Product-market fit validated<br>
+                    Default alive</p>
+                </div>
+                <div class="box" style="padding: 40px;">
+                    <h3>Year 2 (2027)</h3>
+                    <p style="font-size: 32px;">100+ customers<br>
+                    $150K MRR<br>
+                    Expand to adjacencies<br>
+                    Raise seed OR bootstrap</p>
+                </div>
+            </div>
+            <div class="box" style="margin-top: 40px; padding: 50px; text-align: center;">
+                <h3>Year 3 (2028)</h3>
+                <p style="font-size: 48px; font-weight: 700; margin-top: 30px;">
+                    500+ customers | $750K MRR ($9M ARR)
+                </p>
+                <p style="font-size: 36px; margin-top: 30px;">
+                    "The Gong for competitive intelligence"
+                </p>
+            </div>
+            <p style="margin-top: 60px; font-size: 32px; text-align: center; font-weight: 700;">
+                Mission: Democratize competitive intelligence for every B2B SaaS company
+            </p>
+        </div>
+
+        <!-- Slide 15: Antler Fit -->
+        <div class="slide slide-15">
+            <h2>Why Antler?</h2>
+            <div class="grid-2" style="margin-top: 50px;">
+                <div>
+                    <div class="box" style="margin-bottom: 30px; padding: 30px;">
+                        <h3>Perfect Timing</h3>
+                        <p>Pre-seed stage: Idea → MVP → First customer<br>
+                        48 days to HighRadius launch</p>
+                    </div>
+                    <div class="box" style="margin-bottom: 30px; padding: 30px;">
+                        <h3>Capital Efficient</h3>
+                        <p>$91 to build MVP<br>
+                        $10.5K operating costs Year 1<br>
+                        97% gross margins</p>
+                    </div>
+                    <div class="box" style="padding: 30px;">
+                        <h3>Scalable</h3>
+                        <p>Multi-tenant SaaS<br>
+                        Industry-agnostic<br>
+                        $3B SAM validated by competitors</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="box" style="padding: 40px; height: 100%;">
+                        <h3>Use of Antler Program</h3>
+                        <p style="font-size: 32px; margin-top: 30px;">
+                            <strong>Validation:</strong> Customer intros via Antler network<br><br>
+                            <strong>Mentorship:</strong> GTM strategy refinement<br><br>
+                            <strong>Network:</strong> Intros to VP Products at portfolio companies<br><br>
+                            <strong>Focus:</strong> Build product, deliver HighRadius report, onboard customers #2-5
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Appendix - Financial Model -->
+        <div class="slide slide-16">
+            <h2>Appendix: Financial Model</h2>
+            <table style="font-size: 20px;">
+                <tr>
+                    <th>Month</th>
+                    <th>Customers</th>
+                    <th>MRR</th>
+                    <th>ARR</th>
+                    <th>Monthly Costs</th>
+                    <th>Gross Profit</th>
+                </tr>
+                <tr>
+                    <td>Month 1</td>
+                    <td>1</td>
+                    <td>$1,500</td>
+                    <td>$18,000</td>
+                    <td>$68</td>
+                    <td>$1,432 (95%)</td>
+                </tr>
+                <tr>
+                    <td>Month 3</td>
+                    <td>3</td>
+                    <td>$4,500</td>
+                    <td>$54,000</td>
+                    <td>$143</td>
+                    <td>$4,357 (97%)</td>
+                </tr>
+                <tr>
+                    <td>Month 6</td>
+                    <td>10</td>
+                    <td>$15,000</td>
+                    <td>$180,000</td>
+                    <td>$469</td>
+                    <td>$14,531 (97%)</td>
+                </tr>
+                <tr>
+                    <td>Month 12</td>
+                    <td>25</td>
+                    <td>$37,500</td>
+                    <td>$450,000</td>
+                    <td>$1,068</td>
+                    <td>$36,432 (97%)</td>
+                </tr>
+                <tr>
+                    <td><strong>Year 1 Total</strong></td>
+                    <td><strong>25</strong></td>
+                    <td><strong>$37,500</strong></td>
+                    <td><strong>~$200,000</strong></td>
+                    <td><strong>$10,500</strong></td>
+                    <td><strong>$189,500</strong></td>
+                </tr>
+            </table>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="box">
+                    <h3>Unit Economics (at scale)</h3>
+                    <p>COGS: $38/customer/month<br>
+                    CAC: $1,000-2,000<br>
+                    LTV: $27,000 (18-month retention)<br>
+                    LTV:CAC: 13.5:1</p>
+                </div>
+                <div class="box">
+                    <h3>Cost Breakdown</h3>
+                    <p>Infrastructure: $33/mo base<br>
+                    APIs: $2/customer/mo<br>
+                    Storage: $1/customer/mo<br>
+                    Monitoring: $3/customer/mo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Appendix - Technology -->
+        <div class="slide slide-17">
+            <h2>Appendix: Technology Deep Dive</h2>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div>
+                    <div class="box" style="margin-bottom: 20px;">
+                        <h3>Backend</h3>
+                        <p>FastAPI (Python)<br>
+                        PostgreSQL with row-level security<br>
+                        JWT authentication<br>
+                        RESTful APIs</p>
+                    </div>
+                    <div class="box" style="margin-bottom: 20px;">
+                        <h3>Frontend</h3>
+                        <p>React 18<br>
+                        Tailwind CSS<br>
+                        Responsive admin dashboard<br>
+                        HTML report viewer</p>
+                    </div>
+                    <div class="box">
+                        <h3>AI Layer</h3>
+                        <p>Google Gemini API<br>
+                        4 specialized agents<br>
+                        Framework-driven prompts<br>
+                        Structured output parsing</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="box" style="margin-bottom: 20px;">
+                        <h3>Data Sources</h3>
+                        <p>Firecrawl (web scraping)<br>
+                        G2 reviews API<br>
+                        Product announcements<br>
+                        Public pricing pages</p>
+                    </div>
+                    <div class="box" style="margin-bottom: 20px;">
+                        <h3>Infrastructure</h3>
+                        <p>Docker containerization<br>
+                        S3-compatible storage (DigitalOcean)<br>
+                        Sentry error monitoring<br>
+                        GitHub Actions CI/CD</p>
+                    </div>
+                    <div class="box">
+                        <h3>Security</h3>
+                        <p>Multi-tenant architecture<br>
+                        Row-level security policies<br>
+                        Bcrypt password hashing<br>
+                        HTTPS encryption</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Appendix - HighRadius Case Study -->
+        <div class="slide slide-18">
+            <h2>Appendix: HighRadius Case Study</h2>
+            <div class="box" style="margin-top: 40px; padding: 40px;">
+                <h3>Customer Profile</h3>
+                <p style="font-size: 28px;">
+                    <strong>Company:</strong> HighRadius<br>
+                    <strong>Industry:</strong> Fintech (Autonomous Finance Platform)<br>
+                    <strong>ARR:</strong> $100M+<br>
+                    <strong>Employees:</strong> 500+<br>
+                    <strong>Market:</strong> Competitive (SAP, Oracle, BlackLine, Versapay, Billtrust)
+                </p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="box">
+                    <h3>Competitors to Analyze</h3>
+                    <p>1. BlackLine (market leader)<br>
+                    2. Versapay (mid-market competitor)<br>
+                    3. Billtrust (AR automation)<br>
+                    4. SAP (enterprise incumbent)<br>
+                    5. Oracle (enterprise incumbent)</p>
+                </div>
+                <div class="box">
+                    <h3>Analysis Focus</h3>
+                    <p>• Pricing strategy comparison<br>
+                    • Product differentiation<br>
+                    • Customer sentiment (G2 reviews)<br>
+                    • Strategic positioning recommendations<br>
+                    • Win/loss insights</p>
+                </div>
+            </div>
+            <div class="box" style="margin-top: 40px; padding: 40px;">
+                <h3>Delivery Timeline</h3>
+                <p style="font-size: 32px; font-weight: 700;">March 20, 2026 → First strategic report delivered</p>
+                <p style="margin-top: 20px;">This validates the platform works for ANY customer (multi-tenant proof)</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button onclick="previousSlide()">← Previous</button>
+        <span class="slide-number">
+            <span id="current-slide">1</span> / <span id="total-slides">18</span>
+        </span>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+    </script>
+</body>
+</html>
